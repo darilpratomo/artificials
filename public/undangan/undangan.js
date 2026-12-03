@@ -30,7 +30,6 @@ function pad(n){return n<10?'0'+n:''+n}
 if(guest){
   $('gName').textContent=guest.n;
   if(guest.t){ $('gTitle').textContent=guest.t; $('gTitle').hidden=false; }
-  $('fNama').value=guest.n;
   if(guest.vip){
     html.classList.add('vip');
     document.title='VIP · '+document.title;
@@ -42,7 +41,6 @@ if(guest){
     function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
     while(y<70){ var h=1+Math.floor(rnd()*3); if(rnd()<.62) bars+='<rect x="0" y="'+y+'" width="56" height="'+h+'" fill="#1b1206"/>'; y+=h+1; }
     $('pBars').innerHTML=bars;
-    $('rsvpTitle').textContent='Konfirmasi kehadiran.';
   }
 }
 
@@ -164,6 +162,15 @@ var cols=['#ff3fa4','#2ee6ff','#ffd35a','#9b4dff','#39ff14','#ff7a00'], t='';
 for(var ti=0;ti<24;ti++) t+='<i style="--c:'+cols[(ti*5+Math.floor(ti/8))%6]+';--d:-'+((ti*0.37)%1.4).toFixed(2)+'s"></i>';
 $('tiles').innerHTML=t;
 
+/* ---- disco ball tiles ---- */
+(function(){
+  var g=$('ballTiles'); if(!g) return;
+  var s=5, pal=['#b9a3ff','#8f74df','#ff9be0','#e6dcff','#7a5fd0','#ffc6ec','#a98cf3','#ffffff'], half='';
+  function r(){s=(s*16807)%2147483647;return s/2147483647}
+  for(var y=0;y<100;y+=7) for(var x=0;x<49;x+=7) half+='<rect x="'+(x+.6)+'" y="'+(y+.6)+'" width="5.8" height="5.8" fill="'+pal[(r()*pal.length)|0]+'"/>';
+  g.innerHTML=half+'<g transform="translate(49 0)">'+half+'</g><g transform="translate(98 0)">'+half+'</g>';
+})();
+
 /* ---- countdown ---- */
 var target=new Date('2026-12-10T18:30:00+07:00').getTime(), last={}, iv;
 function setv(id,v){ v=pad(v); if(last[id]!==v){ $(id).textContent=v; last[id]=v; } }
@@ -229,17 +236,4 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
 }
 
-/* ---- RSVP via WhatsApp (nomor contoh) ---- */
-var WA='6281234567890';
-$('rsvpForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var nama=$('fNama').value.trim(); if(!nama){ $('fNama').focus(); return; }
-  var msg='Halo Panitia Outsourcing Awards 2026,\n\nNama: '+nama+'\nKehadiran: '+$('fHadir').value+'\nJumlah: '+$('fJml').value+
-    (guest&&guest.vip?'\nUndangan: VIP-'+pad(guest.no):'')+
-    ($('fPesan').value.trim()?'\nPesan: '+$('fPesan').value.trim():'')+'\n\nTerima kasih.';
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
-  toast('Terima kasih, konfirmasi Anda sedang dikirim.');
-});
-var tt;
-function toast(m){ var el=$('toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove('on')},3200); }
 })();

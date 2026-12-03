@@ -60,19 +60,20 @@ main{position:relative;overflow:hidden}
 .scene .stripe i{position:absolute;left:0;width:100%;height:clamp(8px,1.6vw,14px);border-radius:99px;background:var(--c);box-shadow:0 0 12px var(--c)}
 .scene .stripe i:nth-child(1){top:0;--c:#ffb03a}.scene .stripe i:nth-child(2){top:clamp(14px,2.8vw,24px);--c:#ff3fa4}
 .scene .stripe i:nth-child(3){top:clamp(28px,5.6vw,48px);--c:#9b4dff}.scene .stripe i:nth-child(4){top:clamp(42px,8.4vw,72px);--c:#2ee6ff}
-.scene .stripe.tl{left:-24vw;top:16%;transform:rotate(-36deg)}
-.scene .stripe.br{right:-26vw;bottom:9%;transform:rotate(-36deg)}
+.scene .stripe.tl{left:-10vw;top:calc(min(41vw,306px) + 4vh);transform-origin:0 0;transform:rotate(-36deg)}
+.scene .stripe.br{left:64vw;bottom:calc(8vh + 60px);transform-origin:0 0;transform:rotate(-36deg)}
 .scene .stripe i{animation:stripe 3.2s ease-in-out infinite;animation-delay:calc(var(--k,0)*.15s)}
 @keyframes stripe{0%,100%{opacity:1}50%{opacity:.55}}
 .scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 5px)}
 .disco{position:absolute;right:7%;top:0;width:clamp(64px,15vw,120px);display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:swing 5s ease-in-out infinite}
 .disco .str{width:2px;height:clamp(28px,7vh,70px);background:linear-gradient(#777,#ddd)}
-.disco .ball{position:relative;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 28px rgba(190,120,255,.6)}
-.disco .tiles{position:absolute;top:0;left:0;width:200%;height:100%;animation:roll 6s linear infinite;
-  background:linear-gradient(90deg,rgba(20,4,40,.5) 1px,transparent 1px) 0 0/9px 9px,linear-gradient(rgba(20,4,40,.5) 1px,transparent 1px) 0 0/9px 9px,
-  linear-gradient(90deg,#b9a3ff,#e6dcff 14%,#8a6fd6 28%,#ffc6ec 42%,#a07cf0 56%,#e6dcff 70%,#8a6fd6 85%,#b9a3ff) 0 0/50% 100%}
-.disco .ball::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.8) 0 7%,transparent 30%),radial-gradient(circle,transparent 50%,rgba(15,2,30,.6) 74%)}
-@keyframes roll{to{transform:translateX(-50%)}}
+.disco .ball{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 16px rgba(190,120,255,.55))}
+.disco .bt{animation:roll 9s linear infinite}
+.disco .spark{position:absolute;width:30%;animation:sparkle 2.4s ease-in-out infinite}
+.disco .spark.s1{left:-14%;top:58%}
+.disco .spark.s2{right:-10%;top:84%;width:22%;animation-delay:1.2s}
+@keyframes sparkle{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+@keyframes roll{to{transform:translateX(-49px)}}
 @keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 
 /* =============== title lockup =============== */
@@ -153,12 +154,6 @@ main{position:relative;overflow:hidden}
 /* intro */
 .intro .sig{margin-top:26px;font-size:14px;color:var(--muted)}
 .intro .sig b{display:block;color:var(--text);font-weight:600}
-.feature{margin-top:30px;display:flex;gap:16px;align-items:center;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
-.feature .ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,176,58,.18),rgba(255,63,164,.18));color:var(--sun)}
-.feature .ic svg{width:28px;height:28px}
-.feature small{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-family:Righteous,sans-serif}
-.feature strong{display:block;font-family:Fredoka,sans-serif;font-size:20px;line-height:1.2;margin-top:2px}
-
 /* vip pass */
 .vipsec{display:none}
 .vip .vipsec{display:block}
@@ -212,10 +207,10 @@ main{position:relative;overflow:hidden}
 
 /* rundown */
 .tl{list-style:none;margin-top:10px;border-left:1px solid rgba(255,255,255,.14);padding-left:22px;max-width:620px}
-.tl li{position:relative;padding:0 0 22px}
-.tl li::before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--night);border:2px solid var(--c,var(--pink))}
-.tl time{font-family:Righteous,sans-serif;font-size:14px;letter-spacing:.12em;color:var(--c,var(--pink))}
-.tl strong{display:block;font-weight:600;font-size:17px;line-height:1.35}
+.tl li{position:relative;padding:0 0 20px;display:flex;align-items:baseline;gap:16px}
+.tl li::before{content:"";position:absolute;left:-28px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--night);border:2px solid var(--c,var(--pink))}
+.tl time{flex:none;font-family:Righteous,sans-serif;font-size:14px;letter-spacing:.12em;color:var(--c,var(--pink))}
+.tl strong{display:block;font-family:Fredoka,sans-serif;font-weight:700;font-size:22px;line-height:1.3}
 .tl span{font-size:14px;color:var(--muted)}
 
 /* dress code */
@@ -282,14 +277,6 @@ main{position:relative;overflow:hidden}
 .map .frame{position:relative;aspect-ratio:4/3;background:#1a0b3a}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.85)}
 
-/* rsvp */
-.form{display:grid;gap:14px;margin-top:10px;max-width:560px}
-.form label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
-.form input,.form select,.form textarea{font:inherit;font-size:16px;color:var(--text);background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;width:100%}
-.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(46,230,255,.18)}
-.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form .btn{width:100%;margin-top:4px}
-.form .note{font-size:12px;color:var(--muted);text-align:center}
 
 /* footer */
 .foot{position:relative;padding:90px 22px 130px;text-align:center;overflow:hidden}
@@ -308,8 +295,6 @@ main{position:relative;overflow:hidden}
 .music .st svg{width:16px;height:16px}
 .music.playing .st{display:none}
 .vip .music .disc{background:radial-gradient(circle,var(--gold) 0 18%,#111 19% 23%,#262626 24%,#111 31%,#262626 39%,#111 48%,#262626 57%,#111 66%)}
-.toast{position:fixed;left:50%;bottom:86px;z-index:70;transform:translate(-50%,20px);opacity:0;transition:.35s;background:#fff;color:#1a0b3a;font-weight:600;font-size:14px;padding:12px 18px;border-radius:12px;max-width:90vw;text-align:center;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:7px;height:13px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
@@ -321,7 +306,6 @@ main{position:relative;overflow:hidden}
   .ticket{grid-template-columns:260px 1fr}
   .ticket .stub{flex-direction:column;align-items:flex-start;justify-content:center}
   .ticket .body::before{left:0;right:auto;top:18px;bottom:18px;border-top:0;border-left:2px dashed rgba(255,255,255,.14)}
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   .map .frame{aspect-ratio:16/8}
   .pass{grid-template-columns:1fr 110px}
 }
@@ -370,7 +354,13 @@ main{position:relative;overflow:hidden}
     <div class="floor"><i></i></div>
     <div class="stripe tl"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></div>
     <div class="stripe br"><i style="--k:3"></i><i style="--k:2"></i><i style="--k:1"></i><i style="--k:0"></i></div>
-    <div class="disco"><span class="str"></span><div class="ball"><div class="tiles"></div></div></div>
+    <div class="disco"><span class="str"></span>
+      <svg class="ball" viewBox="0 0 100 100"><defs><clipPath id="bc"><circle cx="50" cy="50" r="48"/></clipPath>
+        <radialGradient id="bsh" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1a0630" stop-opacity=".4"/></radialGradient></defs>
+        <circle cx="50" cy="50" r="48" fill="#9d86e8"/><g clip-path="url(#bc)"><g class="bt" id="ballTiles"></g></g><circle cx="50" cy="50" r="48" fill="url(#bsh)"/>
+        <circle cx="50" cy="50" r="48" fill="none" stroke="#e6dcff" stroke-opacity=".5" stroke-width="1"/></svg>
+      <svg class="spark s1" viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#fff"/></svg>
+      <svg class="spark s2" viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#ffd0ec"/></svg></div>
     <div class="scan"></div>
   </div>
   <div class="content">
@@ -390,10 +380,6 @@ main{position:relative;overflow:hidden}
     <h2 class="h2 rv">Satu malam untuk<br>merayakan <em>kerja keras.</em></h2>
     <p class="p rv">Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di <b>Outsourcing Awards 2026</b>, malam apresiasi bagi rekan-rekan tenaga pendukung yang sepanjang tahun menjaga pelayanan tetap berjalan.</p>
     <p class="p rv" style="margin-top:12px">Tahun ini kita kembali ke era 80-an: musik, warna, dan lantai dansa.</p>
-    <div class="feature rv">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 21h8M9 17h6v4H9z"/></svg></div>
-      <div><small>Puncak acara</small><strong>Penganugerahan Pegawai Non-ASN Terbaik 2026</strong></div>
-    </div>
     <div class="sig rv">Hormat kami,<b>Panitia Outsourcing Awards 2026</b>Pengadilan Negeri Jakarta Selatan</div>
   </div>
 </section>
@@ -441,7 +427,7 @@ main{position:relative;overflow:hidden}
       <div class="stub"><div class="d">10</div><div class="m"><b>DESEMBER</b>KAMIS · 2026</div></div>
       <div class="body">
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <div><small>Waktu</small><strong>18.30 WIB – selesai</strong><span>Registrasi dibuka pukul 18.00 WIB</span></div></div>
+          <div><small>Waktu</small><strong>18.30 WIB – selesai</strong></div></div>
         <div class="row"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
           <div><small>Tempat</small><strong>Gripa Studio</strong><span>Griya Tapa 9G, Jl. Taman Margasatwa Raya, Ragunan, Pasar Minggu, Jakarta Selatan</span></div></div>
       </div>
@@ -461,11 +447,11 @@ main{position:relative;overflow:hidden}
     <div class="sh rv"><span class="no">04</span><span class="ln"></span>Susunan Acara</div>
     <h2 class="h2 rv">Malam ini.</h2>
     <ol class="tl">
-      <li class="rv" style="--c:var(--pink)"><time>18.00</time><strong>Registrasi &amp; welcome drink</strong><span>Photo booth bertema 80-an</span></li>
-      <li class="rv" style="--c:var(--sun)"><time>18.30</time><strong>Pembukaan</strong><span>Sambutan pimpinan</span></li>
-      <li class="rv" style="--c:var(--violet)"><time>19.15</time><strong>Makan malam &amp; live music</strong><span>Lagu-lagu hits era 80-an</span></li>
-      <li class="rv" style="--c:var(--cyan)"><time>20.00</time><strong>Penganugerahan</strong><span>Pegawai Non-ASN Terbaik 2026</span></li>
-      <li class="rv" style="--c:var(--pink)"><time>21.00</time><strong>Disco night</strong><span>Lantai dansa dibuka sampai selesai</span></li>
+      <li class="rv" style="--c:var(--pink)"><time>01</time><strong>Registrasi</strong></li>
+      <li class="rv" style="--c:var(--sun)"><time>02</time><strong>Pembukaan</strong></li>
+      <li class="rv" style="--c:var(--violet)"><time>03</time><strong>Acara Hiburan</strong></li>
+      <li class="rv" style="--c:var(--cyan)"><time>04</time><strong>Penganugerahan</strong></li>
+      <li class="rv" style="--c:var(--pink)"><time>05</time><strong>Penutupan</strong></li>
     </ol>
   </div>
 </section>
@@ -509,27 +495,6 @@ main{position:relative;overflow:hidden}
   </div>
 </section>
 
-<!-- ===================== 07 RSVP ===================== -->
-<section class="sec" id="rsvp">
-  <div class="wrap two-col">
-    <div>
-      <div class="sh rv"><span class="no">07</span><span class="ln"></span>Konfirmasi</div>
-      <h2 class="h2 rv" id="rsvpTitle">Kabari kami.</h2>
-      <p class="p rv">Mohon konfirmasi kehadiran paling lambat <b>Selasa, 8 Desember 2026</b>.</p>
-    </div>
-    <form class="form rv" id="rsvpForm">
-      <label>Nama<input id="fNama" required maxlength="80" placeholder="Nama lengkap" autocomplete="name"></label>
-      <div class="two">
-        <label>Kehadiran<select id="fHadir"><option>Hadir</option><option>Belum pasti</option><option>Berhalangan</option></select></label>
-        <label>Jumlah<select id="fJml"><option>1 orang</option><option>2 orang</option></select></label>
-      </div>
-      <label>Pesan (opsional)<textarea id="fPesan" rows="3" maxlength="300" placeholder="Ucapan untuk panitia atau para pemenang"></textarea></label>
-      <button class="btn main" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Kirim via WhatsApp</button>
-      <p class="note">Nomor WhatsApp panitia masih contoh.</p>
-    </form>
-  </div>
-</section>
-
 <!-- ===================== FOOTER ===================== -->
 <footer class="foot" id="foot">
   <div class="night">See you on the dance floor</div>
@@ -539,7 +504,6 @@ main{position:relative;overflow:hidden}
 </main>
 
 <button class="music" id="musicBtn" type="button" aria-label="Putar / jeda musik"><span class="disc"></span><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="bgm" src="blindinglight.mp3" loop preload="auto"></audio>
 <script src="undangan.js"></script>
 </body>
