@@ -28,6 +28,12 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
+# Its registration desk scans QR tickets with the phone camera (worker/undangan.ts).
+/undangan/panitia/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+  X-Robots-Tag: noindex, nofollow
+
 # Outsourcing Awards 2026 projector app (static build in public/awards). It plays audio
 # files the operator adds (blob: URLs), removes photo backgrounds in the browser with a
 # WebAssembly model fetched from IMG.LY's CDN (its onnxruntime glue needs 'unsafe-eval'),

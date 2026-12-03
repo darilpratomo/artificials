@@ -21,5 +21,7 @@ export interface Env {
   /** Secrets for /pesan; see worker/pesan.ts. */
   PESAN_OPERATOR_KEY?: string;
   PESAN_OPERATOR_ORIGINS?: string;
+  /** Secret for the invitation check-in desk; see worker/undangan.ts. */
+  UNDANGAN_ADMIN_KEY?: string;
 }
 export type Ctx = Context<{ Bindings: Env }>;

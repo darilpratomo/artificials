@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0218">
+<title>Meja Registrasi · Outsourcing Awards 2026</title>
+<style>
+@font-face{font-family:'Fredoka';font-weight:700;font-display:swap;src:url(../fonts/fredoka-700.woff2) format('woff2')}
+@font-face{font-family:'Righteous';font-display:swap;src:url(../fonts/righteous-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url(../fonts/poppins-400.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url(../fonts/poppins-600.woff2) format('woff2')}
+:root{--bg:#0c0218;--card:#160630;--line:rgba(255,255,255,.12);--text:#fff;--muted:#b9a8d6;--L:#2ee6ff;--P:#ff3fa4;--V:#e9c46a;--ok:#39e58c;--warn:#ffb03a;--bad:#ff5468}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.h{font-family:Fredoka,sans-serif;font-weight:700;line-height:1.1}
+.lbl{font-family:Righteous,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+input.f{width:100%;font-size:16px;background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+input.f:focus{border-color:var(--L)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;font-weight:600;background:#fff;color:#12052a}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid var(--line)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+.btn.red{background:rgba(255,84,104,.15);color:#ffc2ca;border:1px solid rgba(255,84,104,.4)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn svg{width:18px;height:18px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+#login form{width:min(100%,380px);display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+#login .h{font-size:26px}
+#loginMsg{min-height:1.4em;color:#ffb3c0;font-size:14px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+/* app */
+header{position:sticky;top:0;z-index:5;background:rgba(12,2,24,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .h{font-size:18px;flex:1;min-width:160px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.stat b{display:block;font-family:Fredoka,sans-serif;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{display:block;font-size:12px;line-height:1.3;color:var(--muted)}
+.stat.L b{color:var(--L)}.stat.P b{color:var(--P)}.stat.V b{color:var(--V)}
+.tabs{display:flex;gap:6px;margin:14px 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected=true]{background:#fff;color:#12052a}
+/* scan */
+.scan{display:grid;gap:14px}
+.cam{position:relative;aspect-ratio:1;max-height:62vh;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;background:#05010c;border:1px solid var(--line)}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:16%;border-radius:18px;box-shadow:0 0 0 999px rgba(5,1,12,.45);border:2px solid rgba(255,255,255,.7);pointer-events:none}
+.cam .start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:20px;color:var(--muted)}
+.res{border-radius:20px;padding:18px;border:2px solid var(--line);background:var(--card);display:grid;gap:4px;text-align:center}
+.res.L{border-color:var(--L);background:linear-gradient(180deg,rgba(46,230,255,.16),var(--card))}
+.res.P{border-color:var(--P);background:linear-gradient(180deg,rgba(255,63,164,.16),var(--card))}
+.res.V{border-color:var(--V);background:linear-gradient(180deg,rgba(233,196,106,.18),var(--card))}
+.res.err{border-color:var(--bad)}
+.res .who{font-family:Fredoka,sans-serif;font-size:24px;line-height:1.15;word-break:break-word}
+.res .num{font-family:Fredoka,sans-serif;font-size:96px;line-height:1;font-variant-numeric:tabular-nums}
+.res.L .num{color:var(--L)}.res.P .num{color:var(--P)}
+.res .tag{display:inline-block;justify-self:center;font-family:Righteous,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.08)}
+.res .note{font-size:14px;color:var(--muted)}
+.res .note.warn{color:var(--warn);font-weight:600}
+.row2{display:grid;grid-template-columns:1fr auto;gap:8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:9px;border-radius:10px;border:1.5px solid var(--line);font-weight:600}
+.seg .L input:checked+span{border-color:var(--L);color:var(--L);background:rgba(46,230,255,.1)}
+.seg .P input:checked+span{border-color:var(--P);color:var(--P);background:rgba(255,63,164,.1)}
+@media (min-width:820px){.scan{grid-template-columns:minmax(0,1fr) 360px;align-items:start}}
+/* list */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1;min-width:180px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--line);background:none;border-radius:99px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.chips button[aria-pressed=true]{background:#fff;color:#12052a;border-color:#fff}
+.list{display:grid;gap:6px}
+.g{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.g .b{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:Righteous,sans-serif;font-size:13px}
+.g .b.L{background:rgba(46,230,255,.14);color:var(--L)}.g .b.P{background:rgba(255,63,164,.14);color:var(--P)}.g .b.V{background:rgba(233,196,106,.16);color:var(--V)}
+.g .n{font-weight:600;word-break:break-word}
+.g .s{font-size:12px;color:var(--muted)}
+.g .s.ok{color:var(--ok)}
+.g .a{display:flex;gap:6px;align-items:center}
+.g .no{font-family:Fredoka,sans-serif;font-size:22px;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+/* pairs */
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Righteous,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td.k{font-family:Fredoka,sans-serif;font-size:20px;width:64px}
+td.mt{color:var(--muted);font-style:italic}
+tr:last-child td{border-bottom:0}
+.th-L{color:var(--L)!important}.th-P{color:var(--P)!important}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s;background:#fff;color:#12052a;font-weight:600;padding:10px 16px;border-radius:12px;transition:transform .25s;z-index:9;max-width:90vw}
+#toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.hint{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <form id="loginForm" autocomplete="off">
+    <div class="lbl">Outsourcing Awards 2026</div>
+    <h1 class="h">Meja Registrasi</h1>
+    <p class="hint">Masukkan kunci panitia untuk membuka scanner dan daftar tamu.</p>
+    <input class="f" id="key" type="password" placeholder="Kunci panitia" autocomplete="current-password" required>
+    <label class="chk"><input type="checkbox" id="remember" checked> Ingat di perangkat ini</label>
+    <button class="btn" type="submit">Masuk</button>
+    <p id="loginMsg" role="status"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header><div class="wrap">
+    <div class="h">Meja Registrasi</div>
+    <button class="btn ghost sm" id="csv" type="button">Unduh CSV</button>
+    <button class="btn ghost sm" id="logout" type="button">Keluar</button>
+  </div></header>
+
+  <main class="wrap">
+    <div class="stats">
+      <div class="stat L"><b id="stL">0/0</b><small>Pria hadir</small></div>
+      <div class="stat P"><b id="stP">0/0</b><small>Wanita hadir</small></div>
+      <div class="stat"><b id="stPair">0</b><small>Pasangan</small></div>
+      <div class="stat V"><b id="stV">0/0</b><small>VIP hadir</small></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="scan">Scan</button>
+      <button role="tab" aria-selected="false" data-tab="tamu">Tamu</button>
+      <button role="tab" aria-selected="false" data-tab="pasangan">Pasangan</button>
+    </div>
+
+    <section id="tab-scan" class="scan">
+      <div class="cam" id="cam">
+        <video id="video" playsinline muted></video>
+        <div class="frame" id="frame" hidden></div>
+        <div class="start" id="camStart">
+          <button class="btn" id="camBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>Nyalakan kamera</button>
+          <span class="hint" id="camMsg">Arahkan kamera ke QR tiket tamu.</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="res" id="res">
+          <span class="tag">Siap scan</span>
+          <div class="note">Hasil scan muncul di sini. Nomor tamu langsung tampil juga di HP tamu.</div>
+        </div>
+        <form class="box" id="manual">
+          <span class="lbl">Kode manual</span>
+          <div class="row2"><input class="f" id="code" placeholder="Contoh: ABCDE 23456" autocapitalize="characters" autocomplete="off"><button class="btn" type="submit">Check-in</button></div>
+        </form>
+        <form class="box" id="walkin">
+          <span class="lbl">Tamu tanpa tiket</span>
+          <input class="f" id="wName" placeholder="Nama lengkap" autocomplete="off">
+          <div class="seg"><label class="L"><input type="radio" name="wg" value="L"><span>Pria</span></label><label class="P"><input type="radio" name="wg" value="P"><span>Wanita</span></label></div>
+          <button class="btn" type="submit">Daftarkan &amp; check-in</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-tamu" hidden>
+      <div class="tools"><input class="f" id="q" type="search" placeholder="Cari nama"></div>
+      <div class="chips" id="chips">
+        <button type="button" data-f="all" aria-pressed="true">Semua</button>
+        <button type="button" data-f="wait" aria-pressed="false">Belum hadir</button>
+        <button type="button" data-f="in" aria-pressed="false">Hadir</button>
+        <button type="button" data-f="L" aria-pressed="false">Pria</button>
+        <button type="button" data-f="P" aria-pressed="false">Wanita</button>
+        <button type="button" data-f="V" aria-pressed="false">VIP</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <section id="tab-pasangan" hidden>
+      <p class="hint" style="margin-bottom:10px">Pria dan wanita dengan nomor yang sama adalah pasangan. Rahasiakan halaman ini dari tamu.</p>
+      <table><thead><tr><th>No</th><th class="th-L">Pria</th><th class="th-P">Wanita</th></tr></thead><tbody id="pairs"></tbody></table>
+    </section>
+  </main>
+</div>
+
+<div id="toast" role="status"></div>
+<script src="panitia.js"></script>
+</body>
+</html>

@@ -32,6 +32,7 @@ import type { Env } from './types';
 import { registerCatalogRoutes } from './catalog';
 import { proxyRekrutmen } from './rekrutmen';
 import { registerPesanRoutes, PESAN_ADMIN_PREFIX } from './pesan';
+import { registerUndanganRoutes } from './undangan';
 export const app = new Hono<{ Bindings: Env }>();
 // The recruitment app is served from its own server (worker/rekrutmen.ts). It is
 // registered before the site-wide headers so its own security headers (it shows
@@ -71,6 +72,7 @@ app.use(
 );
 registerCatalogRoutes(app);
 registerPesanRoutes(app);
+registerUndanganRoutes(app);
 app.get('/api/config', (c) =>
   c.json({
     auth: configured(c.env),
