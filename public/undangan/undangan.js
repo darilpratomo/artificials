@@ -222,6 +222,96 @@ function confetti(){
   setTimeout(function(){box.remove()},5200);
 }
 
+/* ---- entry ticket: QR for the registration desk (worker/undangan.ts on the site) ---- */
+(function(){
+  if(!$('tiket')) return;
+  var API='/api/undangan', isVip=!!(guest&&guest.vip&&guest.no);
+  var KEY=isVip?'oa26-vip-'+guest.no:'oa26-ticket';
+  var form=$('tixForm'), box=$('tix'), msg=$('tixMsg'), btn=$('tixBtn'), nameIn=$('tixName');
+  var cur=null, timer=0, inView=false;
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+  function save(t){ try{ localStorage.setItem(KEY,JSON.stringify(t)); }catch(e){} }
+  function api(method,path,body){
+    return fetch(API+path,{method:method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){
+        if(!r.ok){ var e=new Error(r.status===400?'Periksa lagi nama (minimal 2 huruf) dan jenis kelamin.':(j.error||'Tiket belum bisa dibuat. Coba lagi sebentar lagi.')); e.status=r.status; throw e; }
+        return j; }); });
+  }
+  function qrSvg(text,color){
+    var qr=qrcode(0,'M'); qr.addData(text); qr.make();
+    var n=qr.getModuleCount(), d='';
+    for(var y=0;y<n;y++) for(var x=0;x<n;x++) if(qr.isDark(y,x)) d+='M'+(x+2)+' '+(y+2)+'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+4)+' '+(n+4)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="'+color+'"/></svg>';
+  }
+  function render(t){
+    cur=t; save(t);
+    var kind=t.vip?'V':t.gender;
+    box.className='tix '+kind+(t.checkedIn?' done':'');
+    $('tixQr').innerHTML=qrSvg('OA26-'+t.code,kind==='V'?'#3d2a00':kind==='P'?'#5c0834':'#082a5c');
+    $('tixCode').textContent=t.code.slice(0,5)+' '+t.code.slice(5);
+    $('tixKind').textContent=t.vip?'QR Kehadiran VIP':(t.gender==='P'?'Tiket Wanita':'Tiket Pria');
+    $('tixWho').textContent=t.name;
+    var num=!t.vip&&t.checkedIn&&t.number;
+    $('tixNum').hidden=!num; if(num) $('tixNo').textContent=pad(t.number);
+    $('tixHint').textContent=t.checkedIn?(t.vip?'Kehadiran Anda sudah tercatat. Terima kasih telah hadir.':'Kamu sudah check-in. Selamat menikmati malamnya!'):
+      (t.vip?'Tunjukkan QR ini kepada penerima tamu saat kedatangan.':'Tunjukkan QR ini di meja registrasi. Simpan tangkapan layar sebagai cadangan.');
+    $('tixEdit').hidden=t.vip||t.checkedIn;
+    form.hidden=true; box.hidden=false;
+    schedule();
+  }
+  function showForm(t){
+    form.hidden=false; box.hidden=true; msg.textContent="";
+    $('tixCancel').hidden=!t;
+    nameIn.value=t?t.name:(guest&&!guest.vip?guest.n:nameIn.value);
+    if(t) (form.querySelector('input[value="'+t.gender+'"]')||{}).checked=true;
+    $('tixBtn').lastChild.textContent=t?'Simpan perubahan':'Buat QR Tiket';
+  }
+  // Refresh from the server: on load, when the page comes back, and on event day while the
+  // ticket is on screen (so the number appears right after the scan at the door).
+  function refresh(){
+    if(!cur) return;
+    api('GET','/tiket/'+cur.code).then(render).catch(function(e){
+      if(e.status===404){ try{ localStorage.removeItem(KEY); }catch(_){} cur=null; if(isVip) vip(); else { box.hidden=true; showForm(null); } }
+    });
+  }
+  function eventTime(){ var n=Date.now(); return n>Date.parse('2026-12-10T12:00:00+07:00')&&n<Date.parse('2026-12-11T04:00:00+07:00'); }
+  function schedule(){
+    clearTimeout(timer);
+    if(!cur||cur.checkedIn||!eventTime()) return;
+    timer=setTimeout(function(){ if(inView&&document.visibilityState==='visible') refresh(); schedule(); },6000);
+  }
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ inView=es[0].isIntersecting; }).observe(box); else inView=true;
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') refresh(); });
+
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var g=form.querySelector('input[name="g"]:checked'), nm=nameIn.value.replace(/\s+/g,' ').trim();
+    if(nm.length<2){ msg.textContent='Tulis nama lengkap dulu.'; nameIn.focus(); return; }
+    if(!g){ msg.textContent='Pilih Pria atau Wanita.'; return; }
+    msg.textContent=''; btn.disabled=true;
+    api('POST','/tiket',{name:nm,gender:g.value,code:cur?cur.code:undefined})
+      .then(function(t){ render(t); box.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'}); })
+      .catch(function(e){ msg.textContent=e.message; })
+      .then(function(){ btn.disabled=false; });
+  });
+  $('tixEdit').addEventListener('click',function(){ showForm(cur); nameIn.focus(); });
+  $('tixCancel').addEventListener('click',function(){ if(cur) render(cur); });
+
+  function vip(){
+    api('POST','/vip',{no:guest.no,name:guest.n}).then(render).catch(function(){
+      $('tixHint').textContent='QR belum bisa dimuat. Muat ulang halaman sebentar lagi.';
+    });
+  }
+  var saved=load();
+  if(isVip){
+    $('tixTitle').innerHTML='QR <em>kehadiran.</em>';
+    $('tixLead').textContent='QR khusus untuk tamu VIP. Tunjukkan kepada penerima tamu saat kedatangan.';
+    form.hidden=true;
+    if(saved&&saved.code){ render(saved); refresh(); } else vip();
+  } else if(saved&&saved.code&&!saved.vip){ render(saved); refresh(); }
+  else showForm(null);
+})();
+
 /* ---- reveal on scroll + pause off-screen animation ---- */
 if('IntersectionObserver' in window){
   var ro=new IntersectionObserver(function(es){

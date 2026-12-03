@@ -151,6 +151,42 @@ main{position:relative;overflow:hidden}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
+/* entry ticket */
+[hidden]{display:none!important}
+.tixform{margin-top:24px;display:grid;gap:16px;max-width:520px}
+.fl>span{display:block;font-family:Righteous,sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fl input{width:100%;font:inherit;font-size:16px;color:var(--text);background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fl input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(46,230,255,.18)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;padding:12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);transition:background .2s,border-color .2s,color .2s}
+.seg .L input:checked+span{border-color:var(--cyan);background:rgba(46,230,255,.14);color:#c9fbff}
+.seg .P input:checked+span{border-color:var(--pink);background:rgba(255,63,164,.14);color:#ffd0e8}
+.seg input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.tixform .btn{justify-self:start}
+.tixform .btn[disabled]{opacity:.6;pointer-events:none}
+.tixmsg{min-height:1.4em;font-size:14px;color:#ffb3d6}
+.lnk{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start}
+.tix{--c:var(--cyan);--qr:#082a5c;margin-top:26px;display:grid;gap:18px;align-items:center;max-width:620px;padding:18px;border-radius:22px;
+  background:linear-gradient(#0f0322,#0f0322) padding-box,linear-gradient(135deg,var(--c),rgba(255,255,255,.08) 60%,var(--c)) border-box;border:2px solid transparent;box-shadow:0 18px 46px rgba(0,0,0,.35),0 0 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.tix.P{--c:var(--pink);--qr:#5c0834}
+.tix.V{--c:var(--gold);--qr:#3d2a00}
+.tix .qrw{background:#fff;border-radius:16px;padding:12px 12px 8px;text-align:center;justify-self:center;width:min(100%,250px)}
+.tix .qr svg{display:block;width:100%;height:auto}
+.tix code{display:block;margin-top:4px;font:600 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#333}
+.tix .kind{display:inline-flex;align-items:center;gap:8px;font-family:Righteous,sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
+.tix .kind::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.tix strong{display:block;margin-top:6px;font-family:Fredoka,sans-serif;font-size:clamp(22px,6vw,30px);line-height:1.15;word-break:break-word}
+.tix .hint{margin-top:10px;font-size:14px;color:var(--muted)}
+.tix .num{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.tix .num small{display:block;font-family:Righteous,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--c)}
+.tix .num b{display:block;font-family:Fredoka,sans-serif;font-size:64px;line-height:1;margin:4px 0;color:#fff;text-shadow:0 0 22px var(--c);font-variant-numeric:tabular-nums}
+.tix .num span{font-size:13px;color:var(--muted)}
+.tix.done .qrw{opacity:.5}
+.tix .lnk{margin-top:8px}
+@media (min-width:640px){.tix{grid-template-columns:250px 1fr;padding:22px;gap:26px}}
+
 /* guest star */
 .gs{position:relative;margin:26px auto 0;max-width:720px}
 .gs .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:852/601;
@@ -460,10 +496,43 @@ main{position:relative;overflow:hidden}
 
 <div class="divider"></div>
 
-<!-- ===================== 04 RUNDOWN ===================== -->
+<!-- ===================== 04 TIKET (QR) ===================== -->
+<section class="sec tixsec" id="tiket">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">04</span><span class="ln"></span>Tiket Masuk</div>
+    <h2 class="h2 rv" id="tixTitle">Ambil <em>tiketmu.</em></h2>
+    <p class="p rv" id="tixLead">Isi nama lengkap dan pilih jenis kelamin. QR tiket akan muncul di sini, lalu tunjukkan di meja registrasi saat datang.</p>
+    <form class="tixform rv" id="tixForm" novalidate>
+      <label class="fl"><span>Nama lengkap</span><input id="tixName" name="name" autocomplete="name" maxlength="80" placeholder="Tulis nama lengkap" required></label>
+      <div class="fl"><span>Jenis kelamin</span>
+        <div class="seg" role="radiogroup" aria-label="Jenis kelamin">
+          <label class="L"><input type="radio" name="g" value="L"><span>Pria</span></label>
+          <label class="P"><input type="radio" name="g" value="P"><span>Wanita</span></label>
+        </div>
+      </div>
+      <button class="btn main" type="submit" id="tixBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><span>Buat QR Tiket</span></button>
+      <button class="lnk" type="button" id="tixCancel" hidden>Batal</button>
+      <p class="tixmsg" id="tixMsg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="tix" id="tix" hidden>
+      <div class="qrw"><div class="qr" id="tixQr" role="img" aria-label="QR tiket masuk"></div><code id="tixCode"></code></div>
+      <div class="info">
+        <span class="kind" id="tixKind">Tiket</span>
+        <strong id="tixWho"></strong>
+        <div class="num" id="tixNum" hidden><small>Nomor kamu</small><b id="tixNo">00</b><span>Simpan nomor ini, akan dipakai di acara nanti.</span></div>
+        <p class="hint" id="tixHint">Tunjukkan QR ini di meja registrasi. Simpan tangkapan layar sebagai cadangan.</p>
+        <button class="lnk" type="button" id="tixEdit">Ubah nama atau data</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===================== 05 RUNDOWN ===================== -->
 <section class="sec" id="rundown">
   <div class="wrap">
-    <div class="sh rv"><span class="no">04</span><span class="ln"></span>Susunan Acara</div>
+    <div class="sh rv"><span class="no">05</span><span class="ln"></span>Susunan Acara</div>
     <h2 class="h2 rv">Malam ini.</h2>
     <ol class="tl">
       <li class="rv" style="--c:var(--pink)"><time>01</time><strong>Registrasi</strong></li>
@@ -475,10 +544,10 @@ main{position:relative;overflow:hidden}
   </div>
 </section>
 
-<!-- ===================== 05 GUEST STAR ===================== -->
+<!-- ===================== 06 GUEST STAR ===================== -->
 <section class="sec gstar" id="guest-star">
   <div class="wrap">
-    <div class="sh rv"><span class="no">05</span><span class="ln"></span>Guest Star</div>
+    <div class="sh rv"><span class="no">06</span><span class="ln"></span>Guest Star</div>
     <h2 class="h2 rv">Our <em>Guest Star.</em></h2>
     <figure class="gs rv">
       <div class="ph">
@@ -495,10 +564,10 @@ main{position:relative;overflow:hidden}
 
 <div class="divider"></div>
 
-<!-- ===================== 06 DRESS CODE ===================== -->
+<!-- ===================== 07 DRESS CODE ===================== -->
 <section class="sec" id="dresscode">
   <div class="wrap">
-    <div class="sh rv"><span class="no">06</span><span class="ln"></span>Dress Code</div>
+    <div class="sh rv"><span class="no">07</span><span class="ln"></span>Dress Code</div>
     <h2 class="h2 rv">Datang dengan gaya 80-an.</h2>
     <p class="p rv">Warna terang, siluet besar, aksesori yang berani. Tidak harus kostum lengkap, cukup satu sentuhan khas era itu.</p>
     <div class="palette rv"><i style="--c:#ff3fa4"></i><i style="--c:#2ee6ff"></i><i style="--c:#ffd35a"></i><i style="--c:#9b4dff"></i><i style="--c:#39ff14"></i><i style="--c:#ff7a00"></i></div>
@@ -522,7 +591,7 @@ main{position:relative;overflow:hidden}
 <!-- ===================== 06 LOCATION ===================== -->
 <section class="sec" id="lokasi">
   <div class="wrap">
-    <div class="sh rv"><span class="no">07</span><span class="ln"></span>Lokasi</div>
+    <div class="sh rv"><span class="no">08</span><span class="ln"></span>Lokasi</div>
     <h2 class="h2 rv">Sampai bertemu di sana.</h2>
     <div class="map rv">
       <div class="addr"><strong>Gripa Studio</strong><span>Griya Tapa 9G, Jl. Taman Margasatwa Raya, Jl. Warung Jati Barat No.9, RT.8/RW.1, Ragunan, Pasar Minggu, Jakarta Selatan 12550</span></div>
@@ -544,6 +613,7 @@ main{position:relative;overflow:hidden}
 
 <button class="music" id="musicBtn" type="button" aria-label="Putar / jeda musik"><span class="disc"></span><span class="st"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button>
 <audio id="bgm" src="blindinglight.mp3" loop preload="auto"></audio>
+<script src="qrcode.js"></script>
 <script src="undangan.js"></script>
 </body>
 </html>
