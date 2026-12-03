@@ -151,6 +151,24 @@ main{position:relative;overflow:hidden}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 
+/* guest star */
+.gs{position:relative;margin:26px 0 0;max-width:720px}
+.gs .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:852/601;
+  border:2px solid transparent;background:linear-gradient(#0c0218,#0c0218) padding-box,linear-gradient(120deg,var(--pink),var(--violet) 45%,var(--cyan)) border-box;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04),0 18px 50px rgba(155,77,255,.28),0 0 34px rgba(255,63,164,.22)}
+.gs img{display:block;width:100%;height:100%;object-fit:cover}
+.gs .ph::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 52%,rgba(12,2,24,.55) 78%,rgba(12,2,24,.92)),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+.gs .live{position:absolute;z-index:2;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:99px;
+  background:rgba(12,2,24,.72);border:1px solid rgba(255,63,164,.6);font-family:Righteous,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+.gs .live i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.25}}
+.gs figcaption{position:relative;z-index:2;margin:-74px 0 0;padding:0 20px 18px;pointer-events:none}
+.gs small{display:block;font-family:Righteous,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9fbff;text-shadow:0 0 10px var(--cyan)}
+.gs strong{display:block;margin-top:4px;font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(28px,8vw,46px);line-height:1;color:#fff;text-shadow:0 0 18px rgba(255,63,164,.65),0 2px 0 rgba(0,0,0,.4)}
+.gs strong span{font-family:Yellowtail,cursive;font-weight:400;color:var(--pink);text-shadow:0 0 14px rgba(255,63,164,.8);margin-right:.08em}
+.vip .gs .ph{background:linear-gradient(#0c0218,#0c0218) padding-box,linear-gradient(120deg,var(--gold-lo),var(--gold-hi) 40%,var(--gold) 60%,var(--gold-lo)) border-box;box-shadow:0 18px 50px rgba(233,196,106,.2),0 0 30px rgba(233,196,106,.18)}
+
 /* intro */
 .intro .sig{margin-top:26px;font-size:14px;color:var(--muted)}
 .intro .sig b{display:block;color:var(--text);font-weight:600}
@@ -314,6 +332,7 @@ main{position:relative;overflow:hidden}
 .lite .scene .stripe i{animation:none}
 .lite .scene .floor i{animation-duration:2.6s}
 .lite .tiles i{animation-duration:2.8s}
+.lite .gs .ph::after{background:linear-gradient(180deg,transparent 52%,rgba(12,2,24,.55) 78%,rgba(12,2,24,.92))}
 .rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important}
 .rm .rv,.rm .pop{opacity:1!important;transform:none!important}
 </style>
@@ -456,10 +475,30 @@ main{position:relative;overflow:hidden}
   </div>
 </section>
 
-<!-- ===================== 05 DRESS CODE ===================== -->
+<!-- ===================== 05 GUEST STAR ===================== -->
+<section class="sec gstar" id="guest-star">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">05</span><span class="ln"></span>Guest Star</div>
+    <h2 class="h2 rv">Tampil <em>live</em> malam ini.</h2>
+    <figure class="gs rv">
+      <div class="ph">
+        <picture><source srcset="img/southern-friday.webp" type="image/webp"><img src="img/southern-friday.jpg" width="852" height="601" loading="lazy" decoding="async" alt="Southern Friday, guest star Outsourcing Awards 2026"></picture>
+        <span class="live"><i></i>Live</span>
+      </div>
+      <figcaption>
+        <small>Special Guest Star</small>
+        <strong><span>Southern</span> Friday</strong>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ===================== 06 DRESS CODE ===================== -->
 <section class="sec" id="dresscode">
   <div class="wrap">
-    <div class="sh rv"><span class="no">05</span><span class="ln"></span>Dress Code</div>
+    <div class="sh rv"><span class="no">06</span><span class="ln"></span>Dress Code</div>
     <h2 class="h2 rv">Datang dengan gaya 80-an.</h2>
     <p class="p rv">Warna terang, siluet besar, aksesori yang berani. Tidak harus kostum lengkap, cukup satu sentuhan khas era itu.</p>
     <div class="palette rv"><i style="--c:#ff3fa4"></i><i style="--c:#2ee6ff"></i><i style="--c:#ffd35a"></i><i style="--c:#9b4dff"></i><i style="--c:#39ff14"></i><i style="--c:#ff7a00"></i></div>
@@ -483,7 +522,7 @@ main{position:relative;overflow:hidden}
 <!-- ===================== 06 LOCATION ===================== -->
 <section class="sec" id="lokasi">
   <div class="wrap">
-    <div class="sh rv"><span class="no">06</span><span class="ln"></span>Lokasi</div>
+    <div class="sh rv"><span class="no">07</span><span class="ln"></span>Lokasi</div>
     <h2 class="h2 rv">Sampai bertemu di sana.</h2>
     <div class="map rv">
       <div class="addr"><strong>Gripa Studio</strong><span>Griya Tapa 9G, Jl. Taman Margasatwa Raya, Jl. Warung Jati Barat No.9, RT.8/RW.1, Ragunan, Pasar Minggu, Jakarta Selatan 12550</span></div>
