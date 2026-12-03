@@ -11,12 +11,12 @@
  * Only the typed name, the group and the event timestamps are stored: no IP, user agent,
  * account or cookie. The registration rate is limited in memory only.
  *
- * Secret (Cloudflare): UNDANGAN_ADMIN_KEY. Database: supabase/013_undangan_tickets.sql.
+ * Secret (Cloudflare): UNDANGAN_ADMIN_KEY. Database: Cloudflare D1 binding UNDANGAN_DB,
+ * schema in d1/undangan.sql.
  */
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
-import { db } from './auth';
 import type { Ctx, Env } from './types';
 
 export type Gender = 'L' | 'P';
@@ -87,68 +87,100 @@ export function pickNumber(g: Gender, guests: Guest[], rand: () => number = Math
   return free[Math.floor(rand() * free.length)];
 }
 
-function fail(error: { message: string } | null) {
-  if (error)
-    throw new HTTPException(503, { message: 'Layanan tiket sedang bermasalah. Coba lagi.' });
+const down = () =>
+  new HTTPException(503, { message: 'Layanan tiket sedang bermasalah. Coba lagi.' });
+async function q<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch {
+    throw down();
+  }
 }
 
-export const supabaseStore = (env: Env): UndanganStore => {
-  const t = () => db(env).from('undangan_guests');
+/** Cloudflare D1 (free plan): binding UNDANGAN_DB, schema in d1/undangan.sql. */
+export const d1Store = (d: D1Database): UndanganStore => {
+  const one = (sql: string, ...args: unknown[]) =>
+    q(() =>
+      d
+        .prepare(sql)
+        .bind(...args)
+        .first<Guest>(),
+    );
+  const run = (sql: string, ...args: unknown[]) =>
+    q(() =>
+      d
+        .prepare(sql)
+        .bind(...args)
+        .run(),
+    );
   return {
-    async byCode(code) {
-      const { data, error } = await t().select(COLS).eq('code', code).maybeSingle();
-      fail(error);
-      return (data as Guest | null) ?? null;
-    },
-    async byVip(no) {
-      const { data, error } = await t().select(COLS).eq('vip_no', no).maybeSingle();
-      fail(error);
-      return (data as Guest | null) ?? null;
-    },
+    byCode: (code) => one(`SELECT ${COLS} FROM undangan_guests WHERE code = ?`, code),
+    byVip: (no) => one(`SELECT ${COLS} FROM undangan_guests WHERE vip_no = ?`, no),
     async insert(row) {
-      const { data, error } = await t().insert(row).select(COLS).single();
-      fail(error);
-      return data as Guest;
+      const g: Guest = {
+        ...row,
+        id: crypto.randomUUID(),
+        number: null,
+        registered_at: new Date().toISOString(),
+        checked_in_at: null,
+      };
+      await run(
+        'INSERT INTO undangan_guests (id, code, name, gender, vip_no, registered_at) VALUES (?, ?, ?, ?, ?, ?)',
+        g.id,
+        g.code,
+        g.name,
+        g.gender,
+        g.vip_no,
+        g.registered_at,
+      );
+      return g;
     },
     async rename(code, patch) {
-      const { data, error } = await t()
-        .update(patch)
-        .eq('code', code)
-        .is('checked_in_at', null)
-        .select('id');
-      fail(error);
-      return (data ?? []).length > 0;
+      const r = await run(
+        'UPDATE undangan_guests SET name = ?, gender = ? WHERE code = ? AND checked_in_at IS NULL',
+        patch.name,
+        patch.gender,
+        code,
+      );
+      return r.meta.changes > 0;
     },
     async list() {
-      const { data, error } = await t()
-        .select(COLS)
-        .order('registered_at', { ascending: true })
-        .limit(5000);
-      fail(error);
-      return (data ?? []) as Guest[];
+      const r = await q(() =>
+        d
+          .prepare(`SELECT ${COLS} FROM undangan_guests ORDER BY registered_at LIMIT 5000`)
+          .all<Guest>(),
+      );
+      return r.results;
     },
     async checkIn(code, number, at) {
-      const { data, error } = await t()
-        .update({ number, checked_in_at: at })
-        .eq('code', code)
-        .is('checked_in_at', null)
-        .select('id');
-      if (error && (error as { code?: string }).code === '23505') return 'taken';
-      fail(error);
-      return (data ?? []).length ? 'ok' : 'already';
+      try {
+        const r = await d
+          .prepare(
+            'UPDATE undangan_guests SET number = ?, checked_in_at = ? WHERE code = ? AND checked_in_at IS NULL',
+          )
+          .bind(number, at, code)
+          .run();
+        return r.meta.changes > 0 ? 'ok' : 'already';
+      } catch (e) {
+        if (/UNIQUE constraint failed/i.test(String((e as Error)?.message))) return 'taken';
+        throw down();
+      }
     },
     async undo(id) {
-      const { error } = await t().update({ number: null, checked_in_at: null }).eq('id', id);
-      fail(error);
+      await run('UPDATE undangan_guests SET number = NULL, checked_in_at = NULL WHERE id = ?', id);
     },
     async remove(id) {
-      const { error } = await t().delete().eq('id', id);
-      fail(error);
+      await run('DELETE FROM undangan_guests WHERE id = ?', id);
     },
   };
 };
 
-let makeStore: (env: Env) => UndanganStore = supabaseStore;
+const dbStore = (env: Env) => {
+  if (!env.UNDANGAN_DB) throw new HTTPException(503, { message: 'Layanan tiket belum disiapkan.' });
+  return d1Store(env.UNDANGAN_DB);
+};
+
+let makeStore: (env: Env) => UndanganStore = dbStore;
 /** Tests swap the database for an in-memory store. */
 export function setUndanganStore(f: (env: Env) => UndanganStore) {
   makeStore = f;
@@ -159,7 +191,7 @@ const hits = new Map<string, number[]>();
 export function resetUndanganRate() {
   hits.clear();
 }
-function allow(ip: string, now = Date.now(), limit = 40, windowMs = 10 * 60_000) {
+function allow(ip: string, now = Date.now(), limit = 150, windowMs = 10 * 60_000) {
   const recent = (hits.get(ip) ?? []).filter((x) => now - x < windowMs);
   if (recent.length >= limit) {
     hits.set(ip, recent);

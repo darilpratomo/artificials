@@ -23,5 +23,6 @@ export interface Env {
   PESAN_OPERATOR_ORIGINS?: string;
   /** Secret for the invitation check-in desk; see worker/undangan.ts. */
   UNDANGAN_ADMIN_KEY?: string;
+  UNDANGAN_DB?: D1Database;
 }
 export type Ctx = Context<{ Bindings: Env }>;
