@@ -30,6 +30,14 @@
       "/pesan",
     ],
   },
+  // Invitation entry tickets (worker/undangan.ts, schema d1/undangan.sql). Free plan.
+  "d1_databases": [
+    {
+      "binding": "UNDANGAN_DB",
+      "database_name": "artificials-undangan",
+      "database_id": "2cd41736-0ad7-4b68-b171-f7d8f6e66f6e",
+    },
+  ],
   "vars": {
     "APP_URL": "http://localhost:8787",
     "SUPPORT_EMAIL": "support@artificials.net",
@@ -40,6 +48,14 @@
       "name": "artificials",
       "workers_dev": true,
       "routes": [{ "pattern": "artificials.net/*", "zone_name": "artificials.net" }],
+      // Invitation entry tickets (worker/undangan.ts, schema d1/undangan.sql). Free plan.
+      "d1_databases": [
+        {
+          "binding": "UNDANGAN_DB",
+          "database_name": "artificials-undangan",
+          "database_id": "2cd41736-0ad7-4b68-b171-f7d8f6e66f6e",
+        },
+      ],
       "vars": {
         "APP_URL": "https://artificials.net",
         "SUPPORT_EMAIL": "support@artificials.net",
