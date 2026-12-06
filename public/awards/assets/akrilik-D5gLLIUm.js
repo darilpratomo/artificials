@@ -284,7 +284,7 @@ ${c(-1)}${c(1)}
 <path d="M-3 141C12 173 32 199 72 213" fill="none" stroke="url(#certGold)" stroke-width="0.5"/>
 <path d="M-3 146C10 176 28 200 62 213H-3Z" fill="url(#certPanel)"/>
 <path d="M-3 146C10 176 28 200 62 213" fill="none" stroke="url(#certGold)" stroke-width="1.3"/>
-${s()}`;function s(){let e=[[-3,146],[10,176],[28,200],[62,213]],t=(t,n,r=0)=>{let i=Dt(e,t);return kt(i.x,i.y,n,!1,i.a+r,!1)};return[kt(3,151,.78,!0,90,!1),t(.06,.8,-8),t(.36,.78,-6),t(.64,.72,-4)].join(``)}let c=e=>`<g transform="translate(297 0) scale(-1 1)">${e}</g>`,l=r?30*r.w/r.h:25.2,u=`
+${s()}`;function s(){let e=[[-3,146],[10,176],[28,200],[62,213]],t=(t,n,r=0)=>{let i=Dt(e,t);return kt(i.x,i.y,n,!1,i.a+r,!1)},n=[kt(1,209,.85,!1,-58,!1),kt(4,207,.7,!1,-12,!1),kt(0,202,.6,!0,-85,!1),At(4,205,.9)];return[kt(3,151,.78,!0,90,!1),t(.06,.8,-8),t(.36,.78,-6),t(.64,.72,-4),...n].join(``)}let c=e=>`<g transform="translate(297 0) scale(-1 1)">${e}</g>`,l=r?30*r.w/r.h:25.2,u=`
 <ellipse cx="34.4" cy="30.7" rx="${Y(l/2+2)}" ry="${Y(17)}" fill="#05200f" fill-opacity="0.3"/>
 <ellipse cx="34" cy="30" rx="${Y(l/2+2)}" ry="${Y(17)}" fill="url(#certGold)"/>
 <ellipse cx="34" cy="30" rx="${Y(l/2+1.2)}" ry="${Y(16.2)}" fill="#ffffff"/>
