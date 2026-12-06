@@ -283,32 +283,31 @@ ${c(-1)}${c(1)}
 <path d="M-3 136C14 170 36 198 82 213H-3Z" fill="${bt}"/>
 <path d="M-3 141C12 173 32 199 72 213" fill="none" stroke="url(#certGold)" stroke-width="0.5"/>
 <path d="M-3 146C10 176 28 200 62 213H-3Z" fill="url(#certPanel)"/>
-<path d="M-3 153C7 180 23 201 52 213H-3Z" fill="url(#kawungGold)"/>
 <path d="M-3 146C10 176 28 200 62 213" fill="none" stroke="url(#certGold)" stroke-width="1.3"/>
-${kt(14,168,1.25,!1,42)}`,s=e=>`<g transform="translate(297 0) scale(-1 1)">${e}</g>`,c=r?30*r.w/r.h:25.2,l=`
-<ellipse cx="34.4" cy="30.7" rx="${Y(c/2+2)}" ry="${Y(17)}" fill="#05200f" fill-opacity="0.3"/>
-<ellipse cx="34" cy="30" rx="${Y(c/2+2)}" ry="${Y(17)}" fill="url(#certGold)"/>
-<ellipse cx="34" cy="30" rx="${Y(c/2+1.2)}" ry="${Y(16.2)}" fill="#ffffff"/>
-${r?`<image href="${r.href}" x="${Y(34-c/2)}" y="${Y(15)}" width="${Y(c)}" height="30" preserveAspectRatio="xMidYMid meet"/>`:``}`,u=U(e.capsBold,`SERTIFIKAT`,i,38,{size:15,anchor:`middle`,spacing:.08}),d=U(e.caps,`PENGADILAN NEGERI JAKARTA SELATAN KELAS IA KHUSUS`,i,46,{size:3.2,anchor:`middle`,spacing:.12,maxWidth:170}),f=U(e.caps,`DIANUGERAHKAN KEPADA :`,i,61,{size:4,anchor:`middle`,spacing:.18}),p=U(e.script,(n||`Nama Pemenang`).replace(/ /g,`   `),i,82,{size:17,anchor:`middle`,maxWidth:170}),m=U(e.serif,`Sebagai :`,i,99,{size:5,anchor:`middle`,spacing:.04}),h=U(e.capsBold,`PEGAWAI NON-ASN TERBAIK ${_t[t-1]??t} 2026`,i,109.5,{size:7.6,anchor:`middle`,spacing:.08,maxWidth:175}),g=Pe(e.caps,gt.toUpperCase(),3,180,.06).map((t,n)=>U(e.caps,t,i,119+n*3*1.6,{size:3,anchor:`middle`,spacing:.06})),_=U(e.caps,Ye.toUpperCase(),i,140,{size:3.4,anchor:`middle`,spacing:.1}),v=U(e.caps,ht.title.replace(`,`,``).toUpperCase()+`,`,i,146,{size:3.4,anchor:`middle`,spacing:.14}),y=U(e.serifBold,ht.name,i,176,{size:5.4,anchor:`middle`,maxWidth:80}),b=Math.max(66,y.width+8),x=`
-<path d="${u.d}" transform="translate(0.3 0.4)" fill="#c9a24e" fill-opacity="0.6"/>
-<path d="${u.d}" fill="${vt}"/>
-<path d="${d.d}" fill="${yt}"/>
-<path d="${f.d}" fill="${Ct}"/>
-<path d="${p.d}" fill="${vt}"/>
+${s()}`;function s(){let e=[[-3,146],[10,176],[28,200],[62,213]],t=(t,n,r=0)=>{let i=Dt(e,t);return kt(i.x,i.y,n,!1,i.a+r,!1)};return[kt(3,151,.78,!0,90,!1),t(.06,.8,-8),t(.36,.78,-6),t(.64,.72,-4)].join(``)}let c=e=>`<g transform="translate(297 0) scale(-1 1)">${e}</g>`,l=r?30*r.w/r.h:25.2,u=`
+<ellipse cx="34.4" cy="30.7" rx="${Y(l/2+2)}" ry="${Y(17)}" fill="#05200f" fill-opacity="0.3"/>
+<ellipse cx="34" cy="30" rx="${Y(l/2+2)}" ry="${Y(17)}" fill="url(#certGold)"/>
+<ellipse cx="34" cy="30" rx="${Y(l/2+1.2)}" ry="${Y(16.2)}" fill="#ffffff"/>
+${r?`<image href="${r.href}" x="${Y(34-l/2)}" y="${Y(15)}" width="${Y(l)}" height="30" preserveAspectRatio="xMidYMid meet"/>`:``}`,d=U(e.capsBold,`SERTIFIKAT`,i,38,{size:15,anchor:`middle`,spacing:.08}),f=U(e.caps,`PENGADILAN NEGERI JAKARTA SELATAN KELAS IA KHUSUS`,i,46,{size:3.2,anchor:`middle`,spacing:.12,maxWidth:170}),p=U(e.caps,`DIANUGERAHKAN KEPADA :`,i,61,{size:4,anchor:`middle`,spacing:.18}),m=U(e.script,(n||`Nama Pemenang`).replace(/ /g,`   `),i,82,{size:17,anchor:`middle`,maxWidth:170}),h=U(e.serif,`Sebagai :`,i,99,{size:5,anchor:`middle`,spacing:.04}),g=U(e.capsBold,`PEGAWAI NON-ASN TERBAIK ${_t[t-1]??t} 2026`,i,109.5,{size:7.6,anchor:`middle`,spacing:.08,maxWidth:175}),_=Pe(e.caps,gt.toUpperCase(),3,180,.06).map((t,n)=>U(e.caps,t,i,119+n*3*1.6,{size:3,anchor:`middle`,spacing:.06})),v=U(e.caps,Ye.toUpperCase(),i,140,{size:3.4,anchor:`middle`,spacing:.1}),y=U(e.caps,ht.title.replace(`,`,``).toUpperCase()+`,`,i,146,{size:3.4,anchor:`middle`,spacing:.14}),b=U(e.serifBold,ht.name,i,176,{size:5.4,anchor:`middle`,maxWidth:80}),x=Math.max(66,b.width+8),S=`
+<path d="${d.d}" transform="translate(0.3 0.4)" fill="#c9a24e" fill-opacity="0.6"/>
+<path d="${d.d}" fill="${vt}"/>
+<path d="${f.d}" fill="${yt}"/>
+<path d="${p.d}" fill="${Ct}"/>
+<path d="${m.d}" fill="${vt}"/>
 ${((e,t)=>`
 <rect x="74.5" y="88.7" width="148" height="0.6" fill="url(#certGold)"/>
 <circle cx="72.9" cy="${e}" r="1.1" fill="none" stroke="${St}" stroke-width="0.4"/>
 <circle cx="224.1" cy="${e}" r="1.1" fill="none" stroke="${St}" stroke-width="0.4"/>`)(89,74)}
-<path d="${m.d}" fill="${Ct}"/>
-<path d="${h.d}" fill="${vt}"/>
-${g.map(e=>`<path d="${e.d}" fill="${wt}"/>`).join(`
+<path d="${h.d}" fill="${Ct}"/>
+<path d="${g.d}" fill="${vt}"/>
+${_.map(e=>`<path d="${e.d}" fill="${wt}"/>`).join(`
 `)}
-<path d="${_.d}" fill="${wt}"/>
-<path d="${v.d}" fill="${Ct}"/>
-<rect x="${Y(i-b/2)}" y="170" width="${Y(b)}" height="0.3" fill="${Ct}"/>
-<path d="${y.d}" fill="${vt}"/>
+<path d="${v.d}" fill="${wt}"/>
+<path d="${y.d}" fill="${Ct}"/>
+<rect x="${Y(i-x/2)}" y="170" width="${Y(x)}" height="0.3" fill="${Ct}"/>
+<path d="${b.d}" fill="${vt}"/>
 ${kt(i,197,.6,!0,0,!1)}${kt(i,197,.6,!1,0,!1)}
-${At(i,196.4,.75)}`,S=`<?xml version="1.0" encoding="UTF-8"?>
+${At(i,196.4,.75)}`,C=`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="303mm" height="216mm" viewBox="0 0 303 216">
 <title>Sertifikat Pegawai Non-ASN Terbaik ${_t[t-1]??t}</title>
 <defs>
@@ -322,13 +321,13 @@ ${At(i,196.4,.75)}`,S=`<?xml version="1.0" encoding="UTF-8"?>
 <g id="PRINT" transform="translate(3 3)">
 <rect x="-3" y="-3" width="303" height="216" fill="url(#certPaper)"/>
 <rect x="-3" y="-3" width="303" height="216" fill="url(#kawungPaper)"/>
-${a}${s(a)}
-${o}${s(o)}
-${l}
+${a}${c(a)}
+${o}${c(o)}
+${u}
 ${Et(e,t,263,28,15)}
-${x}
+${S}
 </g>
-</svg>`;return{id:`sertifikat-terbaik-${t}`,w:297,h:210,svg:S}}var Mt=new TextEncoder,Nt=e=>(e/25.4*72).toFixed(2);function Pt(e){let t=[],n=[],r=0,i=e=>{let n=typeof e==`string`?Mt.encode(e):e;t.push(n),r+=n.length},a=(e,t)=>{n[e]=r,i(`${e} 0 obj\n`),t.forEach(i),i(`
+</svg>`;return{id:`sertifikat-terbaik-${t}`,w:297,h:210,svg:C}}var Mt=new TextEncoder,Nt=e=>(e/25.4*72).toFixed(2);function Pt(e){let t=[],n=[],r=0,i=e=>{let n=typeof e==`string`?Mt.encode(e):e;t.push(n),r+=n.length},a=(e,t)=>{n[e]=r,i(`${e} 0 obj\n`),t.forEach(i),i(`
 endobj
 `)};i(`%PDF-1.4
 %âãÏÓ
