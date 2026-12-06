@@ -252,68 +252,57 @@ ${Qe(v.d,m,h)}
 <path d="M75 171.1L76.3 172.4L75 173.7L73.7 172.4Z" fill="url(#goldMetal)"/>
 ${Qe(y.d,m,h)}
 ${Qe(b.d,m,h)}
-`,!1)}}var mt={title:`Sekretaris,`,name:`Mahfud Widi Priyono, S.T., M.H.`},ht=`Diberikan sebagai bentuk apresiasi atas komitmen, profesionalisme, loyalitas, dan kontribusi dalam mendukung pelaksanaan tugas dan fungsi pada Pengadilan Negeri Jakarta Selatan Kelas IA Khusus`,gt=[`I`,`II`,`III`],_t=`#0b3d24`,vt=`#12663a`,yt=`#2a8a50`,bt=`#e0a91f`,xt=`#a8770c`,St=`#26332b`,Ct=`#5d6b62`,wt=`#fbf9f3`;function Tt(e,t,n,r){let i=e/2,a=e*.36,o=e*.3,s=e*.165,c=``;for(let r of[45,135,225,315]){let l=r*Math.PI/180,u=i+Math.cos(l)*a,d=i+Math.sin(l)*a;c+=`<ellipse cx="${Y(u)}" cy="${Y(d)}" rx="${Y(o)}" ry="${Y(s)}" transform="rotate(${r} ${Y(u)} ${Y(d)})" ${t}/>`;let f=i+Math.cos(l)*e*.44,p=i+Math.sin(l)*e*.44;c+=`<ellipse cx="${Y(f)}" cy="${Y(p)}" rx="${Y(e*.07)}" ry="${Y(e*.035)}" transform="rotate(${r} ${Y(f)} ${Y(p)})" ${n}/>`}return c+=`<path d="M${Y(i)} ${Y(i-e*.07)}L${Y(i+e*.07)} ${Y(i)}L${Y(i)} ${Y(i+e*.07)}L${Y(i-e*.07)} ${Y(i)}Z" ${r}/>`,c}function Et(e,t,n,r,i){let a=U(e.capsBold,String(t),n,r+i*.36,{size:i*1.05,anchor:`middle`}),o=``;for(let e=0;e<=72;e++){let t=Math.PI*e/36-Math.PI/2,a=e%2?i-1.5:i;o+=`${e?`L`:`M`}${Y(n+Math.cos(t)*a)} ${Y(r+Math.sin(t)*a)}`}let s=``;for(let e=0;e<60;e++){let t=Math.PI*2*e/60;s+=`M${Y(n+i*.5*Math.cos(t))} ${Y(r+i*.5*Math.sin(t))}L${Y(n+Math.cos(t)*(i-4.6))} ${Y(r+Math.sin(t)*(i-4.6))}`}let c=e=>{let t=t=>Y(n+e*t);return`<path d="M${t(4)} ${Y(r+i*.55)}L${t(13)} ${Y(r+i+17)}L${t(8.6)} ${Y(r+i+13.6)}L${t(4.2)} ${Y(r+i+18.4)}L${t(-2.5)} ${Y(r+i*.7)}Z" fill="${e<0?vt:_t}"/>
-<path d="M${t(2.4)} ${Y(r+i*.62)}L${t(10.8)} ${Y(r+i+16)}" stroke="${bt}" stroke-width="0.5"/>`};return`
+`,!1)}}var mt={title:`Sekretaris,`,name:`Mahfud Widi Priyono, S.T., M.H.`},ht=`Diberikan sebagai bentuk apresiasi atas komitmen, profesionalisme, loyalitas, dan kontribusi dalam mendukung pelaksanaan tugas dan fungsi pada Pengadilan Negeri Jakarta Selatan Kelas IA Khusus`,gt=[`I`,`II`,`III`],_t=`#0b3d24`,vt=`#12663a`,yt=`#e0a91f`,bt=`#a8770c`,xt=`#26332b`,St=`#5d6b62`,Ct=`#fbf9f3`;function wt(e,t,n,r){let i=e/2,a=e*.36,o=e*.3,s=e*.165,c=``;for(let r of[45,135,225,315]){let l=r*Math.PI/180,u=i+Math.cos(l)*a,d=i+Math.sin(l)*a;c+=`<ellipse cx="${Y(u)}" cy="${Y(d)}" rx="${Y(o)}" ry="${Y(s)}" transform="rotate(${r} ${Y(u)} ${Y(d)})" ${t}/>`;let f=i+Math.cos(l)*e*.44,p=i+Math.sin(l)*e*.44;c+=`<ellipse cx="${Y(f)}" cy="${Y(p)}" rx="${Y(e*.07)}" ry="${Y(e*.035)}" transform="rotate(${r} ${Y(f)} ${Y(p)})" ${n}/>`}return c+=`<path d="M${Y(i)} ${Y(i-e*.07)}L${Y(i+e*.07)} ${Y(i)}L${Y(i)} ${Y(i+e*.07)}L${Y(i-e*.07)} ${Y(i)}Z" ${r}/>`,c}function Tt(e,t,n,r,i){let a=U(e.capsBold,String(t),n,r+i*.36,{size:i*1.05,anchor:`middle`}),o=``;for(let e=0;e<=72;e++){let t=Math.PI*e/36-Math.PI/2,a=e%2?i-1.5:i;o+=`${e?`L`:`M`}${Y(n+Math.cos(t)*a)} ${Y(r+Math.sin(t)*a)}`}let s=``;for(let e=0;e<60;e++){let t=Math.PI*2*e/60;s+=`M${Y(n+i*.5*Math.cos(t))} ${Y(r+i*.5*Math.sin(t))}L${Y(n+Math.cos(t)*(i-4.6))} ${Y(r+Math.sin(t)*(i-4.6))}`}let c=e=>{let t=t=>Y(n+e*t*i/19),a=e=>Y(r+e*i/19);return`<path d="M${t(4)} ${a(10.5)}L${t(12)} ${a(31)}L${t(7.8)} ${a(28)}L${t(3.6)} ${a(32)}L${t(-2.5)} ${a(13)}Z" fill="${e<0?vt:_t}"/>
+<path d="M${t(2.4)} ${a(11.8)}L${t(10)} ${a(30)}" stroke="${yt}" stroke-width="0.45"/>`};return`
 ${c(-1)}${c(1)}
 <path d="${o}Z" transform="translate(0.5 0.8)" fill="#05200f" fill-opacity="0.35"/>
 <path d="${o}Z" fill="url(#certGold)"/>
-<circle cx="${n}" cy="${r}" r="${Y(i-3.4)}" fill="url(#certGoldSoft)" stroke="${xt}" stroke-width="0.4"/>
-<path d="${s}" stroke="${xt}" stroke-opacity="0.35" stroke-width="0.18"/>
-<circle cx="${n}" cy="${r}" r="${Y(i*.5)}" fill="url(#certGoldSoft)" stroke="${xt}" stroke-opacity="0.6" stroke-width="0.25"/>
+<circle cx="${n}" cy="${r}" r="${Y(i-3.4)}" fill="url(#certGoldSoft)" stroke="${bt}" stroke-width="0.4"/>
+<path d="${s}" stroke="${bt}" stroke-opacity="0.35" stroke-width="0.18"/>
+<circle cx="${n}" cy="${r}" r="${Y(i*.5)}" fill="url(#certGoldSoft)" stroke="${bt}" stroke-opacity="0.6" stroke-width="0.25"/>
 <path d="${a.d}" transform="translate(0.25 0.3)" fill="#fff6d6" fill-opacity="0.8"/>
 <path d="${a.d}" fill="${_t}"/>
-<path d="M${Y(n-i*.62)} ${Y(r-i*.5)}A${Y(i*.8)} ${Y(i*.8)} 0 0 1 ${Y(n+i*.2)} ${Y(r-i*.78)}" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.6" stroke-linecap="round"/>`}function Dt(e,t,n,r){let i=e=>`C${80+e} 60 ${80+e} 150 ${100+e} 213`,a=e=>`M-3 -3H${96+e}${i(e)}H-3Z`,o=r?36*r.w/r.h:30.24,s=(e,t,n,i=``)=>r?`<image href="${r.href}" x="${Y(e-n*r.w/r.h/2)}" y="${Y(t)}" width="${Y(n*r.w/r.h)}" height="${n}" preserveAspectRatio="xMidYMid meet"${i}/>`:``,c=U(e.sans,`PENGADILAN NEGERI`,42,62,{size:3.3,anchor:`middle`,spacing:.16}),l=U(e.sans,`JAKARTA SELATAN`,42,67.5,{size:3.3,anchor:`middle`,spacing:.16}),u=U(e.sans,`KELAS IA KHUSUS`,42,73.5,{size:2.6,anchor:`middle`,spacing:.3}),d=`
-<clipPath id="certPanelClip"><path d="${a(0)}"/></clipPath>
-<path d="${a(6)}" fill="${yt}"/>
-<path d="M99 -3${i(3)}" fill="none" stroke="url(#certGold)" stroke-width="0.9"/>
-<path d="${a(0)}" fill="url(#certPanel)"/>
-<rect x="-3" y="-3" width="110" height="216" fill="url(#kawungPanel)" clip-path="url(#certPanelClip)"/>
-${r?s(42,16,36):`<ellipse cx="42" cy="34" rx="${Y(o/2)}" ry="18" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="0.3" stroke-dasharray="1 1"/>`}
-<path d="${c.d}" fill="#ffffff"/>
-<path d="${l.d}" fill="#ffffff"/>
+<path d="M${Y(n-i*.62)} ${Y(r-i*.5)}A${Y(i*.8)} ${Y(i*.8)} 0 0 1 ${Y(n+i*.2)} ${Y(r-i*.78)}" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.6" stroke-linecap="round"/>`}function Et(e,t,n){let r=``;for(let i of[45,135,225,315]){let a=i*Math.PI/180,o=e+Math.cos(a)*n*.5,s=t+Math.sin(a)*n*.5;r+=`<ellipse cx="${Y(o)}" cy="${Y(s)}" rx="${Y(n*.46)}" ry="${Y(n*.25)}" transform="rotate(${i} ${Y(o)} ${Y(s)})" fill="url(#certGoldSoft)" stroke="${bt}" stroke-width="0.25"/>`;let c=e+Math.cos(a)*n*.62,l=t+Math.sin(a)*n*.62;r+=`<ellipse cx="${Y(c)}" cy="${Y(l)}" rx="${Y(n*.1)}" ry="${Y(n*.05)}" transform="rotate(${i} ${Y(c)} ${Y(l)})" fill="${_t}"/>`}return r+`<circle cx="${e}" cy="${t}" r="${Y(n*.12)}" fill="${_t}"/>`}function Dt(e,t,n,r){let i=148.5,a=`
+<rect x="-3" y="-3" width="303" height="216" fill="url(#certPanel)"/>
+<rect x="-3" y="-3" width="303" height="216" fill="url(#kawungBand)"/>
+<rect x="11" y="11" width="275" height="188" rx="1.5" fill="url(#certPaper)"/>
+<rect x="11" y="11" width="275" height="188" rx="1.5" fill="none" stroke="url(#certGold)" stroke-width="0.9"/>
+<rect x="13.4" y="13.4" width="270.2" height="183.2" rx="1" fill="none" stroke="${yt}" stroke-width="0.2"/>
+${[[11,11],[286,11],[11,199],[286,199]].map(([e,t])=>Et(e,t,7)).join(`
+`)}`,o=r?26*r.w/r.h:21.84,s=r?`<image href="${r.href}" x="${Y(i-o/2)}" y="20" width="${Y(o)}" height="26" preserveAspectRatio="xMidYMid meet"/>`:`<ellipse cx="${i}" cy="33" rx="${Y(o/2)}" ry="13" fill="none" stroke="${yt}" stroke-width="0.3" stroke-dasharray="1 1"/>`,c=U(e.sans,`PENGADILAN NEGERI JAKARTA SELATAN KELAS IA KHUSUS`,i,52.5,{size:3.1,anchor:`middle`,spacing:.2,maxWidth:200}),l=U(e.capsBold,`SERTIFIKAT`,i,72,{size:14,anchor:`middle`,spacing:.14}),u=U(e.sans,`PENGHARGAAN`,i,80,{size:3.6,anchor:`middle`,spacing:.62}),d=U(e.italic,`dianugerahkan kepada`,i,92.5,{size:4.8,anchor:`middle`}),f=U(e.serifBold,n||`Nama Pemenang`,i,107.5,{size:15,anchor:`middle`,maxWidth:200}),p=U(e.italic,`sebagai`,i,122,{size:4.4,anchor:`middle`}),m=U(e.serifBold,`Pegawai Non-ASN Terbaik ${gt[t-1]??t} 2026`,i,133,{size:10,anchor:`middle`,maxWidth:200}),h=4.1,g=Ne(e.italic,ht,h,200).map((t,n)=>U(e.italic,t,i,143.5+n*h*1.38,{size:h,anchor:`middle`})),_=U(e.italic,Je,235,161,{size:4.1,anchor:`middle`}),v=U(e.serif,mt.title,235,167,{size:4.5,anchor:`middle`}),y=U(e.serifBold,mt.name,235,191,{size:4.8,anchor:`middle`,maxWidth:72}),b=Math.max(62,y.width+6),x=`
+${s}
+<path d="${c.d}" fill="${vt}"/>
+<path d="M132.5 57H146.1M150.9 57H164.5" stroke="${yt}" stroke-width="0.4"/>
+<path d="M${i} 55.6L149.9 57L${i} 58.4L147.1 57Z" fill="${yt}"/>
+<path d="${l.d}" fill="${_t}"/>
 <path d="${u.d}" fill="${bt}"/>
-<path d="M30 79.5H39.8M44.2 79.5H54" stroke="${bt}" stroke-width="0.4"/>
-<path d="M42 78.2L43.3 79.5L42 80.8L40.7 79.5Z" fill="${bt}"/>
-${Et(e,t,42,131,21)}`,f=`
-<rect x="285" y="-3" width="15" height="216" fill="url(#certPanel)"/>
-<rect x="285" y="-3" width="15" height="216" fill="url(#kawungBand)"/>
-<rect x="284.1" y="-3" width="0.9" height="216" fill="url(#certGold)"/>
-<rect x="282" y="-3" width="0.25" height="216" fill="${vt}"/>`,p=U(e.capsBold,`SERTIFIKAT`,116,40,{size:14,spacing:.12}),m=U(e.sans,`PENGHARGAAN`,116.6,48,{size:3.6,spacing:.62}),h=U(e.italic,`dianugerahkan kepada`,116,69,{size:5}),g=U(e.serifBold,n||`Nama Pemenang`,116,87,{size:16.5,maxWidth:154}),_=U(e.italic,`sebagai`,116,105,{size:4.6}),v=U(e.serifBold,`Pegawai Non-ASN Terbaik ${gt[t-1]??t} 2026`,116,118,{size:11,maxWidth:154}),y=4.4,b=Ne(e.italic,ht,y,150).map((t,n)=>U(e.italic,t,116,131+n*y*1.38,{size:y})),x=U(e.italic,Je,232,157,{size:4.2,anchor:`middle`}),S=U(e.serif,mt.title,232,163,{size:4.6,anchor:`middle`}),C=U(e.serifBold,mt.name,232,186,{size:5,anchor:`middle`,maxWidth:72}),w=`
-<path d="${p.d}" fill="${_t}"/>
-<path d="${m.d}" fill="${xt}"/>
-<path d="M116 53.5H142" stroke="${bt}" stroke-width="0.5"/>
-<path d="M144.5 52.2L145.8 53.5L144.5 54.8L143.2 53.5Z" fill="${bt}"/>
-<path d="${h.d}" fill="${Ct}"/>
-<path d="${g.d}" fill="${_t}"/>
-<rect x="116" y="93.2" width="154" height="0.45" fill="url(#certRule)"/>
-<path d="${_.d}" fill="${Ct}"/>
-<path d="${v.d}" fill="${vt}"/>
-${b.map(e=>`<path d="${e.d}" fill="${St}"/>`).join(`
+<path d="${d.d}" fill="${St}"/>
+<path d="${f.d}" fill="${_t}"/>
+<rect x="68.5" y="112.6" width="160" height="0.45" fill="url(#certRule)"/>
+<path d="${p.d}" fill="${St}"/>
+<path d="${m.d}" fill="${vt}"/>
+${g.map(e=>`<path d="${e.d}" fill="${xt}"/>`).join(`
 `)}
-<path d="${x.d}" fill="${Ct}"/>
-<path d="${S.d}" fill="${St}"/>
-<path d="${C.d}" fill="${_t}"/>
-<rect x="${Y(232-C.width/2)}" y="187.6" width="${Y(C.width)}" height="0.3" fill="${_t}"/>`,ee=`<?xml version="1.0" encoding="UTF-8"?>
+${Tt(e,t,62,165,15)}
+<path d="${_.d}" fill="${St}"/>
+<path d="${v.d}" fill="${xt}"/>
+<rect x="${Y(235-b/2)}" y="185.4" width="${Y(b)}" height="0.3" fill="${xt}"/>
+<path d="${y.d}" fill="${_t}"/>`,S=`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="303mm" height="216mm" viewBox="0 0 303 216">
 <title>Sertifikat Pegawai Non-ASN Terbaik ${gt[t-1]??t}</title>
 <defs>
-<linearGradient id="certPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${wt}"/><stop offset="1" stop-color="#f2eee1"/></linearGradient>
-<linearGradient id="certPanel" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${vt}"/><stop offset="1" stop-color="${_t}"/></linearGradient>
-<linearGradient id="certGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98410"/><stop offset="0.3" stop-color="#f6cf5c"/><stop offset="0.5" stop-color="${bt}"/><stop offset="0.75" stop-color="#fbe08a"/><stop offset="1" stop-color="#b98410"/></linearGradient>
+<linearGradient id="certPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${Ct}"/><stop offset="1" stop-color="#f3efe3"/></linearGradient>
+<linearGradient id="certPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${vt}"/><stop offset="1" stop-color="${_t}"/></linearGradient>
+<linearGradient id="certGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b98410"/><stop offset="0.3" stop-color="#f6cf5c"/><stop offset="0.5" stop-color="${yt}"/><stop offset="0.75" stop-color="#fbe08a"/><stop offset="1" stop-color="#b98410"/></linearGradient>
 <linearGradient id="certGoldSoft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe08a"/><stop offset="1" stop-color="#e2ae2c"/></linearGradient>
-<pattern id="kawungPanel" patternUnits="userSpaceOnUse" x="0" y="0" width="12" height="12">${Tt(12,`fill="#ffffff" fill-opacity="0.035" stroke="#ffffff" stroke-opacity="0.09" stroke-width="0.22"`,`fill="#ffffff" fill-opacity="0.1"`,`fill="${bt}" fill-opacity="0.35"`)}</pattern>
-<pattern id="kawungBand" patternUnits="userSpaceOnUse" x="285" y="-1" width="12" height="12">${Tt(12,`fill="${bt}" fill-opacity="0.16" stroke="${bt}" stroke-opacity="0.85" stroke-width="0.3"`,`fill="${bt}" fill-opacity="0.9"`,`fill="${bt}"`)}</pattern>
-<linearGradient id="certRule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${bt}"/><stop offset="0.7" stop-color="${bt}" stop-opacity="0.6"/><stop offset="1" stop-color="${bt}" stop-opacity="0"/></linearGradient>
+<pattern id="kawungBand" patternUnits="userSpaceOnUse" x="0" y="0" width="11" height="11">${wt(11,`fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.1" stroke-width="0.2"`,`fill="#ffffff" fill-opacity="0.1"`,`fill="${yt}" fill-opacity="0.3"`)}</pattern>
+<linearGradient id="certRule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${yt}" stop-opacity="0"/><stop offset="0.5" stop-color="${yt}"/><stop offset="1" stop-color="${yt}" stop-opacity="0"/></linearGradient>
 </defs>
 <g id="PRINT" transform="translate(3 3)">
-<rect x="-3" y="-3" width="303" height="216" fill="url(#certPaper)"/>
-${s(196,38,132,` opacity="0.03"`)}
-${f}
-${d}
-<rect x="6" y="6" width="276" height="198" rx="3" fill="none" stroke="${bt}" stroke-opacity="0.85" stroke-width="0.3"/>
-${w}
+${a}
+${x}
 </g>
-</svg>`;return{id:`sertifikat-terbaik-${t}`,w:297,h:210,svg:ee}}var Ot=new TextEncoder,kt=e=>(e/25.4*72).toFixed(2);function At(e){let t=[],n=[],r=0,i=e=>{let n=typeof e==`string`?Ot.encode(e):e;t.push(n),r+=n.length},a=(e,t)=>{n[e]=r,i(`${e} 0 obj\n`),t.forEach(i),i(`
+</svg>`;return{id:`sertifikat-terbaik-${t}`,w:297,h:210,svg:S}}var Ot=new TextEncoder,kt=e=>(e/25.4*72).toFixed(2);function At(e){let t=[],n=[],r=0,i=e=>{let n=typeof e==`string`?Ot.encode(e):e;t.push(n),r+=n.length},a=(e,t)=>{n[e]=r,i(`${e} 0 obj\n`),t.forEach(i),i(`
 endobj
 `)};i(`%PDF-1.4
 %âãÏÓ
