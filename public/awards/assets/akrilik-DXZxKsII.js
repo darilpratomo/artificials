@@ -336,7 +336,7 @@ endstream`]);let o=`q ${r} 0 0 ${i} 0 0 cm /Im0 Do Q`;a(n+2,[`<< /Length ${o.len
 <path d="M${e} ${J(t-n-1.6)}V${J(t-n)}" stroke="#f6cf5c" stroke-width="0.25"/>
 <clipPath id="pinDisco"><circle cx="${e}" cy="${t}" r="${n}"/></clipPath>
 <g clip-path="url(#pinDisco)"><circle cx="${e}" cy="${t}" r="${n}" fill="#5b3d0e"/>${i}<circle cx="${e}" cy="${t}" r="${n}" fill="url(#pinDiscoShade)"/></g>
-${zt(e-n*.45,t-n*.45,n*.55)}`}function Vt(e){let t=[`#7a5418`,`#a3741f`,`#fff0b8`].map((e,t)=>{let n=(27.6+t*2)*Math.SQRT2;return`<path d="M${J(90+n-90-5)} 95L95 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/><path d="M${J(90-(90+n-90-5))} 95L-5 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/>`}).join(``),n=``;for(let e=0;e<36;e+=2){let t=-Math.PI/2+Math.PI*2*(e-.5)/36,r=-Math.PI/2+Math.PI*2*(e+.5)/36;n+=`M${Y} ${Y}L${J(Y+Math.cos(t)*46)} ${J(Y+Math.sin(t)*46)}L${J(Y+Math.cos(r)*46)} ${J(Y+Math.sin(r)*46)}Z`}let r=``;for(let e=0;e<40;e++){let t=-Math.PI/2+Math.PI*2*e/40;r+=`<circle cx="${J(Y+Math.cos(t)*35.4)}" cy="${J(Y+Math.sin(t)*35.4)}" r="0.62" fill="${e%2?`#7a5418`:`#fff6d6`}"/>`}let i=`M18 29.5L72 29.5L${Y} 71.5Z`,a=H(e.brush,`Night of 80's`,Y,37.4,{size:7.6,anchor:`middle`}),o=H(e.retro,`VIP`,Y,55.4,{size:19.5,anchor:`middle`,spacing:.04}),s=H(e.sans,`GUEST`,Y,63.6,{size:4,anchor:`middle`,spacing:.5}),c=``;for(let e=6;e>=1;e--)c+=`<path d="${o.d}" transform="translate(0 ${J(e*.22)})" fill="${e>4?`#2a1606`:`#5b3a0c`}"/>`;let l=`M28 59H62L60.4 61.6L62 64.2H28L29.6 61.6Z`;return{id:`pin-vip-guest`,w:84,h:84,svg:`<?xml version="1.0" encoding="UTF-8"?>
+${zt(e-n*.45,t-n*.45,n*.55)}`}function Vt(e){let t=[`#7a5418`,`#a3741f`,`#fff0b8`].map((e,t)=>{let n=(27.6+t*2)*Math.SQRT2;return`<path d="M${J(90+n-90-5)} 95L95 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/><path d="M${J(90-(90+n-90-5))} 95L-5 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/>`}).join(``),n=``;for(let e=0;e<36;e+=2){let t=-Math.PI/2+Math.PI*2*(e-.5)/36,r=-Math.PI/2+Math.PI*2*(e+.5)/36;n+=`M${Y} ${Y}L${J(Y+Math.cos(t)*46)} ${J(Y+Math.sin(t)*46)}L${J(Y+Math.cos(r)*46)} ${J(Y+Math.sin(r)*46)}Z`}let r=``;for(let e=0;e<40;e++){let t=-Math.PI/2+Math.PI*2*e/40;r+=`<circle cx="${J(Y+Math.cos(t)*35.4)}" cy="${J(Y+Math.sin(t)*35.4)}" r="0.62" fill="${e%2?`#7a5418`:`#fff6d6`}"/>`}let i=`M18 29.5L72 29.5L${Y} 71.5Z`,a=H(e.brush,`Night of 80's`,Y,37.4,{size:7.6,anchor:`middle`}),o=H(e.retro,`VIP`,Y,55.4,{size:19.5,anchor:`middle`,spacing:.04}),s=H(e.sans,`GUEST`,Y,63.05,{size:3.9,anchor:`middle`,spacing:.5}),c=``;for(let e=6;e>=1;e--)c+=`<path d="${o.d}" transform="translate(0 ${J(e*.22)})" fill="${e>4?`#2a1606`:`#5b3a0c`}"/>`;let l=`M28 58.6H62V64.6H28Z`,u=e=>`M${Y+e*17} 60.4H${Y+e*22.6}L${Y+e*20.6} 63.4L${Y+e*22.6} 66.4H${Y+e*17}Z`,d=e=>`M${Y+e*17} 64.6L${Y+e*14.6} 64.6L${Y+e*17} 66.4Z`;return{id:`pin-vip-guest`,w:84,h:84,svg:`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="90mm" viewBox="0 0 90 90">
 <title>Pin VIP Guest</title>
 <defs>
@@ -367,7 +367,8 @@ ${Bt(Y,23.4,4)}
 ${c}
 <path d="${o.d}" fill="url(#pinChrome)"/>
 <path d="${o.d}" fill="none" stroke="#fff6d6" stroke-width="0.22"/>
-<path d="M28 60.2H23.5L25.1 62.8L23.5 65.4H29.4ZM62 60.2H66.5L64.9 62.8L66.5 65.4H60.6Z" fill="#2a1606"/>
+<path d="${u(-1)}${u(1)}" fill="#3a2206" stroke="#f6cf5c" stroke-width="0.3" stroke-linejoin="round"/>
+<path d="${d(-1)}${d(1)}" fill="#120801" stroke="#f6cf5c" stroke-width="0.3" stroke-linejoin="round"/>
 <path d="${l}" fill="url(#pinRibbon)"/>
 <path d="${l}" fill="none" stroke="#f6cf5c" stroke-width="0.3"/>
 <path d="${s.d}" fill="#f6cf5c"/>
