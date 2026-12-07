@@ -336,13 +336,14 @@ endstream`]);let o=`q ${r} 0 0 ${i} 0 0 cm /Im0 Do Q`;a(n+2,[`<< /Length ${o.len
 <path d="M${e} ${J(t-n-1.6)}V${J(t-n)}" stroke="#f6cf5c" stroke-width="0.25"/>
 <clipPath id="pinDisco"><circle cx="${e}" cy="${t}" r="${n}"/></clipPath>
 <g clip-path="url(#pinDisco)"><circle cx="${e}" cy="${t}" r="${n}" fill="#5b3d0e"/>${i}<circle cx="${e}" cy="${t}" r="${n}" fill="url(#pinDiscoShade)"/></g>
-${zt(e-n*.45,t-n*.45,n*.55)}`}function Vt(e){let t=[`#7a5418`,`#a3741f`,`#fff0b8`].map((e,t)=>{let n=(27.6+t*2)*Math.SQRT2;return`<path d="M${J(90+n-90-5)} 95L95 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/><path d="M${J(90-(90+n-90-5))} 95L-5 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/>`}).join(``),n=``;for(let e=0;e<36;e+=2){let t=-Math.PI/2+Math.PI*2*(e-.5)/36,r=-Math.PI/2+Math.PI*2*(e+.5)/36;n+=`M${Y} ${Y}L${J(Y+Math.cos(t)*46)} ${J(Y+Math.sin(t)*46)}L${J(Y+Math.cos(r)*46)} ${J(Y+Math.sin(r)*46)}Z`}let r=``;for(let e=0;e<40;e++){let t=-Math.PI/2+Math.PI*2*e/40;r+=`<circle cx="${J(Y+Math.cos(t)*35.4)}" cy="${J(Y+Math.sin(t)*35.4)}" r="0.62" fill="${e%2?`#7a5418`:`#fff6d6`}"/>`}let i=`M18 29.5L72 29.5L${Y} 71.5Z`,a=H(e.brush,`Night of 80's`,Y,37.4,{size:7.6,anchor:`middle`}),o=H(e.retro,`VIP`,Y,55.4,{size:19.5,anchor:`middle`,spacing:.04}),s=H(e.sans,`GUEST`,Y,63.05,{size:3.9,anchor:`middle`,spacing:.5}),c=``;for(let e=6;e>=1;e--)c+=`<path d="${o.d}" transform="translate(0 ${J(e*.22)})" fill="${e>4?`#2a1606`:`#5b3a0c`}"/>`;let l=`M28 58.6H62V64.6H28Z`,u=e=>`M${Y+e*17} 60.4H${Y+e*22.6}L${Y+e*20.6} 63.4L${Y+e*22.6} 66.4H${Y+e*17}Z`,d=e=>`M${Y+e*17} 64.6L${Y+e*14.6} 64.6L${Y+e*17} 66.4Z`;return{id:`pin-vip-guest`,w:84,h:84,svg:`<?xml version="1.0" encoding="UTF-8"?>
+${zt(e-n*.45,t-n*.45,n*.55)}`}function Vt(e){let t=[`#7a5418`,`#a3741f`,`#fff0b8`].map((e,t)=>{let n=(27.6+t*2)*Math.SQRT2;return`<path d="M${J(90+n-90-5)} 95L95 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/><path d="M${J(90-(90+n-90-5))} 95L-5 ${J(90+n-90-5)}" stroke="${e}" stroke-width="1.25"/>`}).join(``),n=``;for(let e=0;e<36;e+=2){let t=-Math.PI/2+Math.PI*2*(e-.5)/36,r=-Math.PI/2+Math.PI*2*(e+.5)/36;n+=`M${Y} ${Y}L${J(Y+Math.cos(t)*46)} ${J(Y+Math.sin(t)*46)}L${J(Y+Math.cos(r)*46)} ${J(Y+Math.sin(r)*46)}Z`}let r=``;for(let e=0;e<40;e++){let t=-Math.PI/2+Math.PI*2*e/40;r+=`<circle cx="${J(Y+Math.cos(t)*35.4)}" cy="${J(Y+Math.sin(t)*35.4)}" r="0.62" fill="${e%2?`#7a5418`:`#fff6d6`}"/>`}let i=`M18 29.5L72 29.5L${Y} 71.5Z`,a=H(e.brush,`Night of 80's`,Y,37.4,{size:7.6,anchor:`middle`}),o=H(e.retro,`VIP`,Y,56.6,{size:23.5,anchor:`middle`,spacing:.04}),s=H(e.sans,`GUEST`,Y,64.45,{size:3.9,anchor:`middle`,spacing:.5}),c=``;for(let e=6;e>=1;e--)c+=`<path d="${o.d}" transform="translate(0 ${J(e*.2)})" fill="${e>4?`#5b3a0c`:`#a3741f`}"/>`;let l=`M28 60H62V66H28Z`,u=e=>`M${Y+e*17} 61.8H${Y+e*22.6}L${Y+e*20.6} 64.8L${Y+e*22.6} 67.8H${Y+e*17}Z`,d=e=>`M${Y+e*17} 66L${Y+e*14.6} 66L${Y+e*17} 67.8Z`;return{id:`pin-vip-guest`,w:84,h:84,svg:`<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="90mm" height="90mm" viewBox="0 0 90 90">
 <title>Pin VIP Guest</title>
 <defs>
 <radialGradient id="pinFaceGold" cx="50%" cy="46%" r="55%"><stop offset="0" stop-color="#fff3c0"/><stop offset="0.35" stop-color="#f8d36a"/><stop offset="0.75" stop-color="#e2a823"/><stop offset="1" stop-color="#a8770c"/></radialGradient>
 <linearGradient id="pinGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.25" stop-color="#f6cf5c"/><stop offset="0.5" stop-color="#b98410"/><stop offset="0.75" stop-color="#f6cf5c"/><stop offset="1" stop-color="#8a5d17"/></linearGradient>
-<linearGradient id="pinChrome" gradientUnits="userSpaceOnUse" x1="0" y1="41.5" x2="0" y2="55.4"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.38" stop-color="#f6cf5c"/><stop offset="0.5" stop-color="#7a5418"/><stop offset="0.53" stop-color="#ffe9a3"/><stop offset="0.8" stop-color="#e0a91f"/><stop offset="1" stop-color="#a3741f"/></linearGradient>
+<linearGradient id="pinDark" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="56.6"><stop offset="0" stop-color="#4a2c08"/><stop offset="0.5" stop-color="#1e0f03"/><stop offset="1" stop-color="#0d0601"/></linearGradient>
+<linearGradient id="pinChrome" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="56.6"><stop offset="0" stop-color="#fffbe6"/><stop offset="0.38" stop-color="#f6cf5c"/><stop offset="0.5" stop-color="#7a5418"/><stop offset="0.53" stop-color="#ffe9a3"/><stop offset="0.8" stop-color="#e0a91f"/><stop offset="1" stop-color="#a3741f"/></linearGradient>
 <linearGradient id="pinRibbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3a0c"/><stop offset="0.5" stop-color="#2a1606"/><stop offset="1" stop-color="#4a2e08"/></linearGradient>
 <radialGradient id="pinDiscoShade" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#3a2408" stop-opacity="0.75"/></radialGradient>
 <clipPath id="pinFace"><circle cx="${Y}" cy="${Y}" r="33.6"/></clipPath>
@@ -363,16 +364,16 @@ ${r}
 ${Bt(Y,23.4,4)}
 <path d="${a.d}" fill="none" stroke="#fff6d6" stroke-width="0.9" stroke-linejoin="round"/>
 <path d="${a.d}" fill="#4a2a06"/>
-<path d="${o.d}" fill="none" stroke="#2a1606" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="${o.d}" fill="none" stroke="#fff6d6" stroke-width="2.2" stroke-linejoin="round" stroke-opacity="0.9"/>
 ${c}
-<path d="${o.d}" fill="url(#pinChrome)"/>
-<path d="${o.d}" fill="none" stroke="#fff6d6" stroke-width="0.22"/>
+<path d="${o.d}" fill="url(#pinDark)"/>
+<path d="${o.d}" fill="none" stroke="url(#pinChrome)" stroke-width="0.55" stroke-linejoin="round"/>
 <path d="${u(-1)}${u(1)}" fill="#3a2206" stroke="#f6cf5c" stroke-width="0.3" stroke-linejoin="round"/>
 <path d="${d(-1)}${d(1)}" fill="#120801" stroke="#f6cf5c" stroke-width="0.3" stroke-linejoin="round"/>
 <path d="${l}" fill="url(#pinRibbon)"/>
 <path d="${l}" fill="none" stroke="#f6cf5c" stroke-width="0.3"/>
 <path d="${s.d}" fill="#f6cf5c"/>
-${zt(31,42.4,2)}${zt(59,42.4,2)}${zt(20.5,50,1.1,.9)}${zt(69.5,50,1.1,.9)}
+${zt(20.5,41.5,1.6)}${zt(69.5,41.5,1.6)}
 </g>
 <g id="GUIDE" fill="none" stroke="#00a0ff" stroke-width="0.15" stroke-dasharray="1 1">
 <circle cx="${Y}" cy="${Y}" r="${Rt}"/>
