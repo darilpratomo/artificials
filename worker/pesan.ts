@@ -7,9 +7,12 @@
  * Privacy: only the recipient and the message are stored. No IP, user agent,
  * account or cookie is saved; the send rate is limited in memory only.
  *
- * Secrets (Cloudflare): PESAN_OPERATOR_KEY (required for the operator API) and
- * optionally PESAN_OPERATOR_ORIGINS, a comma-separated list of extra console origins.
- * Database: supabase/012_secret_messages.sql.
+ * Secrets (Cloudflare): PESAN_OPERATOR_KEY for the operator API; until it is set the
+ * committee key UNDANGAN_ADMIN_KEY is accepted instead. Optionally PESAN_OPERATOR_ORIGINS,
+ * a comma-separated list of extra console origins.
+ * Database: the event's Cloudflare D1 database (binding UNDANGAN_DB); the tables in
+ * d1/pesan.sql are created on first use. Without D1 it falls back to Supabase
+ * (supabase/012_secret_messages.sql).
  */
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
@@ -31,7 +34,10 @@ export interface PesanStore {
   setOpen(open: boolean): Promise<void>;
   insert(row: { to_name: string; body: string }): Promise<void>;
   list(): Promise<SecretMessage[]>;
-  patch(id: string, patch: Partial<Pick<SecretMessage, 'status' | 'to_name' | 'body'>>): Promise<void>;
+  patch(
+    id: string,
+    patch: Partial<Pick<SecretMessage, 'status' | 'to_name' | 'body'>>,
+  ): Promise<void>;
 }
 
 export const PESAN_LIMITS = { to: 60, body: 280 } as const;
@@ -39,14 +45,19 @@ const LOCAL_CONSOLE = ['http://127.0.0.1:5199', 'http://localhost:5199'];
 export const PESAN_ADMIN_PREFIX = '/api/pesan/admin';
 
 function fail(error: { message: string } | null) {
-  if (error) throw new HTTPException(503, { message: 'Layanan pesan sedang bermasalah. Coba lagi.' });
+  if (error)
+    throw new HTTPException(503, { message: 'Layanan pesan sedang bermasalah. Coba lagi.' });
 }
 
 export const supabaseStore = (env: Env): PesanStore => {
   const client = () => db(env);
   return {
     async isOpen() {
-      const { data, error } = await client().from('secret_message_session').select('open').eq('id', 1).maybeSingle();
+      const { data, error } = await client()
+        .from('secret_message_session')
+        .select('open')
+        .eq('id', 1)
+        .maybeSingle();
       fail(error);
       return !!data?.open;
     },
@@ -76,7 +87,94 @@ export const supabaseStore = (env: Env): PesanStore => {
   };
 };
 
-let makeStore: (env: Env) => PesanStore = supabaseStore;
+const D1_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS secret_messages (
+    id TEXT PRIMARY KEY,
+    to_name TEXT NOT NULL CHECK (length(to_name) BETWEEN 1 AND 60),
+    body TEXT NOT NULL CHECK (length(body) BETWEEN 1 AND 280),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'shown')),
+    created_at TEXT NOT NULL
+  )`,
+  'CREATE INDEX IF NOT EXISTS secret_messages_created_idx ON secret_messages (created_at)',
+  `CREATE TABLE IF NOT EXISTS secret_message_session (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    open INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL
+  )`,
+];
+const ready = new WeakMap<D1Database, Promise<unknown>>();
+
+/** Cloudflare D1 (free plan), same database as the invitation tickets. */
+export const d1PesanStore = (d: D1Database): PesanStore => {
+  const q = async <T>(f: () => Promise<T>) => {
+    try {
+      let p = ready.get(d);
+      if (!p) {
+        p = d.batch(D1_SCHEMA.map((sql) => d.prepare(sql)));
+        ready.set(d, p);
+        p.catch(() => ready.delete(d));
+      }
+      await p;
+      return await f();
+    } catch {
+      throw new HTTPException(503, { message: 'Layanan pesan sedang bermasalah. Coba lagi.' });
+    }
+  };
+  return {
+    async isOpen() {
+      const r = await q(() =>
+        d.prepare('SELECT open FROM secret_message_session WHERE id = 1').first<{ open: number }>(),
+      );
+      return !!r?.open;
+    },
+    async setOpen(open) {
+      await q(() =>
+        d
+          .prepare(
+            'INSERT INTO secret_message_session (id, open, updated_at) VALUES (1, ?, ?) ON CONFLICT(id) DO UPDATE SET open = excluded.open, updated_at = excluded.updated_at',
+          )
+          .bind(open ? 1 : 0, new Date().toISOString())
+          .run(),
+      );
+    },
+    async insert(row) {
+      await q(() =>
+        d
+          .prepare(
+            'INSERT INTO secret_messages (id, to_name, body, status, created_at) VALUES (?, ?, ?, ?, ?)',
+          )
+          .bind(crypto.randomUUID(), row.to_name, row.body, 'pending', new Date().toISOString())
+          .run(),
+      );
+    },
+    async list() {
+      const r = await q(() =>
+        d
+          .prepare(
+            'SELECT id, to_name, body, status, created_at FROM secret_messages ORDER BY created_at LIMIT 1000',
+          )
+          .all<SecretMessage>(),
+      );
+      return r.results;
+    },
+    async patch(id, patch) {
+      const cols = (['status', 'to_name', 'body'] as const).filter((k) => patch[k] !== undefined);
+      if (!cols.length) return;
+      await q(() =>
+        d
+          .prepare(
+            `UPDATE secret_messages SET ${cols.map((k) => `${k} = ?`).join(', ')} WHERE id = ?`,
+          )
+          .bind(...cols.map((k) => patch[k]), id)
+          .run(),
+      );
+    },
+  };
+};
+
+const defaultStore = (env: Env): PesanStore =>
+  env.UNDANGAN_DB ? d1PesanStore(env.UNDANGAN_DB) : supabaseStore(env);
+let makeStore: (env: Env) => PesanStore = defaultStore;
 /** Tests swap the database for an in-memory store. */
 export function setPesanStore(f: (env: Env) => PesanStore) {
   makeStore = f;
@@ -122,7 +220,12 @@ const text = (max: number) =>
 const multiline = (max: number) =>
   z
     .string()
-    .transform((s) => s.replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim())
+    .transform((s) =>
+      s
+        .replace(/\r\n?/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim(),
+    )
     .pipe(z.string().min(1).max(max));
 
 const sendSchema = z.object({
@@ -176,10 +279,16 @@ export function registerPesanRoutes(app: Hono<{ Bindings: Env }>) {
     const input = sendSchema.parse(await c.req.json());
     const store = makeStore(c.env);
     if (!(await store.isOpen()))
-      throw new HTTPException(403, { message: 'Sesi pesan rahasia belum dibuka atau sudah ditutup.' });
+      throw new HTTPException(403, {
+        message: 'Sesi pesan rahasia belum dibuka atau sudah ditutup.',
+      });
     if (!allowSend(c.req.header('cf-connecting-ip') || 'local'))
-      throw new HTTPException(429, { message: 'Terlalu banyak pesan. Tunggu sebentar lalu coba lagi.' });
-    await captcha(c, input.captcha);
+      throw new HTTPException(429, {
+        message: 'Terlalu banyak pesan. Tunggu sebentar lalu coba lagi.',
+      });
+    // Turnstile only once it is configured; until then the open/close switch, the rate
+    // limit and the operator's approval of every message keep spam off the screen.
+    if (c.env.TURNSTILE_SECRET_KEY && c.env.TURNSTILE_SITE_KEY) await captcha(c, input.captcha);
     await store.insert({ to_name: input.to, body: input.body });
     return c.json({ ok: true });
   });
@@ -187,11 +296,12 @@ export function registerPesanRoutes(app: Hono<{ Bindings: Env }>) {
   const guard = async (c: Ctx, next: () => Promise<void>) => {
     cors(c);
     if (c.req.method === 'OPTIONS') return c.body(null, 204);
-    const key = c.env.PESAN_OPERATOR_KEY;
+    const key = c.env.PESAN_OPERATOR_KEY || c.env.UNDANGAN_ADMIN_KEY;
     if (!key) throw new HTTPException(503, { message: 'Operator key is not configured.' });
     const auth = c.req.header('authorization') || '';
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-    if (!token || !sameSecret(token, key)) throw new HTTPException(401, { message: 'Unauthorized.' });
+    if (!token || !sameSecret(token, key))
+      throw new HTTPException(401, { message: 'Unauthorized.' });
     await next();
   };
   app.use(PESAN_ADMIN_PREFIX, guard);

@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { app } from '../worker/index';
-import { resetPesanRate, setPesanStore, type PesanStore, type SecretMessage } from '../worker/pesan';
+import {
+  resetPesanRate,
+  setPesanStore,
+  type PesanStore,
+  type SecretMessage,
+} from '../worker/pesan';
 import type { Env } from '../worker/types';
 
 const KEY = 'k'.repeat(40);
@@ -50,7 +55,11 @@ const post = (body: unknown, ip = '36.71.5.9') =>
     '/api/pesan',
     {
       method: 'POST',
-      headers: { origin: 'https://artificials.net', 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+      headers: {
+        origin: 'https://artificials.net',
+        'Content-Type': 'application/json',
+        'CF-Connecting-IP': ip,
+      },
       body: JSON.stringify(body),
     },
     { ...env, APP_URL: 'https://artificials.net' },
@@ -58,7 +67,15 @@ const post = (body: unknown, ip = '36.71.5.9') =>
 const admin = (path: string, init: RequestInit = {}, key: string | null = KEY, e: Env = env) =>
   app.request(
     path,
-    { ...init, headers: { origin: LOCAL, 'Content-Type': 'application/json', ...(key ? { Authorization: `Bearer ${key}` } : {}), ...(init.headers ?? {}) } },
+    {
+      ...init,
+      headers: {
+        origin: LOCAL,
+        'Content-Type': 'application/json',
+        ...(key ? { Authorization: `Bearer ${key}` } : {}),
+        ...(init.headers ?? {}),
+      },
+    },
     e,
   );
 
@@ -71,7 +88,13 @@ describe('secret messages: sending', () => {
 
   it('stores only the recipient and the message, nothing about the sender', async () => {
     mem.s.open = true;
-    const r = await post({ to: '  Bu Sari ', body: 'Terima kasih!', captcha: '', name: 'Budi', email: 'x@y.z' });
+    const r = await post({
+      to: '  Bu Sari ',
+      body: 'Terima kasih!',
+      captcha: '',
+      name: 'Budi',
+      email: 'x@y.z',
+    });
     expect(r.status).toBe(200);
     expect(mem.s.inserted).toEqual([{ to_name: 'Bu Sari', body: 'Terima kasih!' }]);
   });
@@ -87,7 +110,8 @@ describe('secret messages: sending', () => {
   it('limits how fast one connection can send', async () => {
     mem.s.open = true;
     const codes = [];
-    for (let i = 0; i < 9; i++) codes.push((await post({ to: 'A', body: `pesan ${i}`, captcha: '' }, '1.2.3.4')).status);
+    for (let i = 0; i < 9; i++)
+      codes.push((await post({ to: 'A', body: `pesan ${i}`, captcha: '' }, '1.2.3.4')).status);
     expect(codes.slice(0, 8).every((c) => c === 200)).toBe(true);
     expect(codes[8]).toBe(429);
     expect((await post({ to: 'A', body: 'lain', captcha: '' }, '5.6.7.8')).status).toBe(200);
@@ -115,11 +139,22 @@ describe('secret messages: operator API', () => {
   it('needs the operator key', async () => {
     expect((await admin('/api/pesan/admin', {}, null)).status).toBe(401);
     expect((await admin('/api/pesan/admin', {}, 'wrong')).status).toBe(401);
-    expect((await admin('/api/pesan/admin', {}, KEY, { ...env, PESAN_OPERATOR_KEY: undefined } as Env)).status).toBe(503);
+    expect(
+      (await admin('/api/pesan/admin', {}, KEY, { ...env, PESAN_OPERATOR_KEY: undefined } as Env))
+        .status,
+    ).toBe(503);
   });
 
   it('lists messages with the session state and CORS for the local console', async () => {
-    mem.s.rows = [{ id: '7d3c4b8e-0a1b-4c2d-9e8f-001122334455', to_name: 'A', body: 'B', status: 'pending', created_at: '2026-11-28T10:00:00Z' }];
+    mem.s.rows = [
+      {
+        id: '7d3c4b8e-0a1b-4c2d-9e8f-001122334455',
+        to_name: 'A',
+        body: 'B',
+        status: 'pending',
+        created_at: '2026-11-28T10:00:00Z',
+      },
+    ];
     const r = await admin('/api/pesan/admin');
     expect(r.status).toBe(200);
     expect(r.headers.get('access-control-allow-origin')).toBe(LOCAL);
@@ -127,33 +162,90 @@ describe('secret messages: operator API', () => {
   });
 
   it('answers the CORS preflight only for allowed origins', async () => {
-    const ok = await app.request('/api/pesan/admin/abc', { method: 'OPTIONS', headers: { origin: LOCAL, 'Access-Control-Request-Method': 'PATCH' } }, env);
+    const ok = await app.request(
+      '/api/pesan/admin/abc',
+      { method: 'OPTIONS', headers: { origin: LOCAL, 'Access-Control-Request-Method': 'PATCH' } },
+      env,
+    );
     expect(ok.status).toBe(204);
     expect(ok.headers.get('access-control-allow-origin')).toBe(LOCAL);
     expect(ok.headers.get('access-control-allow-headers')).toMatch(/authorization/i);
-    const bad = await app.request('/api/pesan/admin', { method: 'OPTIONS', headers: { origin: 'https://evil.example' } }, env);
+    const bad = await app.request(
+      '/api/pesan/admin',
+      { method: 'OPTIONS', headers: { origin: 'https://evil.example' } },
+      env,
+    );
     expect(bad.headers.get('access-control-allow-origin')).toBeNull();
   });
 
   it('lets the local console change status in production', async () => {
     const prod = { ...env, ENVIRONMENT: 'production' } as Env;
     const id = '7d3c4b8e-0a1b-4c2d-9e8f-001122334455';
-    const r = await admin(`/api/pesan/admin/${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'approved', body: 'Dikoreksi' }) }, KEY, prod);
+    const r = await admin(
+      `/api/pesan/admin/${id}`,
+      { method: 'PATCH', body: JSON.stringify({ status: 'approved', body: 'Dikoreksi' }) },
+      KEY,
+      prod,
+    );
     expect(r.status).toBe(200);
     expect(mem.s.patches).toEqual([{ id, patch: { status: 'approved', body: 'Dikoreksi' } }]);
-    const bad = await admin(`/api/pesan/admin/${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'deleted' }) }, KEY, prod);
+    const bad = await admin(
+      `/api/pesan/admin/${id}`,
+      { method: 'PATCH', body: JSON.stringify({ status: 'deleted' }) },
+      KEY,
+      prod,
+    );
     expect(bad.status).toBe(400);
   });
 
   it('opens and closes the session', async () => {
-    const r = await admin('/api/pesan/admin/session', { method: 'POST', body: JSON.stringify({ open: true }) });
+    const r = await admin('/api/pesan/admin/session', {
+      method: 'POST',
+      body: JSON.stringify({ open: true }),
+    });
     expect(await r.json()).toEqual({ open: true });
     expect(mem.s.open).toBe(true);
   });
 
   it('keeps other cross-origin API writes blocked', async () => {
     const prod = { ...env, ENVIRONMENT: 'production' } as Env;
-    const r = await app.request('/api/pesan', { method: 'POST', headers: { origin: LOCAL, 'Content-Type': 'application/json' }, body: '{}' }, prod);
+    const r = await app.request(
+      '/api/pesan',
+      {
+        method: 'POST',
+        headers: { origin: LOCAL, 'Content-Type': 'application/json' },
+        body: '{}',
+      },
+      prod,
+    );
     expect(r.status).toBe(403);
+  });
+
+  it('accepts the committee key until PESAN_OPERATOR_KEY is set', async () => {
+    const committee = 'c'.repeat(40);
+    const e = { ...env, PESAN_OPERATOR_KEY: undefined, UNDANGAN_ADMIN_KEY: committee } as Env;
+    expect((await admin('/api/pesan/admin', {}, committee, e)).status).toBe(200);
+    expect((await admin('/api/pesan/admin', {}, KEY, e)).status).toBe(401);
+    expect((await admin('/api/pesan/admin', {}, committee, env)).status).toBe(401);
+  });
+
+  it('takes messages in production without Turnstile while the session is open', async () => {
+    mem.s.open = true;
+    const prod = { ...env, ENVIRONMENT: 'production' } as Env;
+    const r = await app.request(
+      '/api/pesan',
+      {
+        method: 'POST',
+        headers: {
+          origin: 'https://artificials.net',
+          'Content-Type': 'application/json',
+          'CF-Connecting-IP': '9.9.9.9',
+        },
+        body: JSON.stringify({ to: 'Bu Sari', body: 'Halo', captcha: '' }),
+      },
+      prod,
+    );
+    expect(r.status).toBe(200);
+    expect(mem.s.inserted).toEqual([{ to_name: 'Bu Sari', body: 'Halo' }]);
   });
 });

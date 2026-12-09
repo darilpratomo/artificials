@@ -5,13 +5,12 @@ Pages for the owner's office event (Indonesian), separate from the AI directory.
 - `/awards/` is the built projector app (source lives outside this repository). It is static: winners' names and photos entered in its operator panel stay in that browser's IndexedDB and are never uploaded. `screen.html?demo` plays the show with sample data. The onnxruntime `.wasm` file is left out on purpose: the background-removal library loads its own copy from its CDN.
 - `/pesan` lets attendees send an anonymous message (to whom + message). Only those two fields are stored; no IP, user agent or cookie. See `worker/pesan.ts`.
 
-Setup for `/pesan` (once):
+Setup for `/pesan`:
 
-1. Run `supabase/012_secret_messages.sql` in the Supabase SQL editor.
-2. Set the operator key: `npx wrangler secret put PESAN_OPERATOR_KEY --env production` (a long random string). Paste the same key in the projector app: Pengaturan → Kunci operator.
-3. Optional: `PESAN_OPERATOR_ORIGINS` (comma-separated) if the console runs somewhere other than `http://127.0.0.1:5199`.
-
-Until then the page shows "Sesi pesan belum dibuka" and the operator API answers 503.
+- Storage is the event's D1 database (binding `UNDANGAN_DB`, already set up for `/undangan`). The Worker creates the two tables in `d1/pesan.sql` on first use, so there is nothing to run. Without D1 it falls back to Supabase (`supabase/012_secret_messages.sql`).
+- Operator key: set `PESAN_OPERATOR_KEY` (`npx wrangler secret put PESAN_OPERATOR_KEY --env production`, or Cloudflare dashboard → Worker → Settings → Variables and Secrets). Until it is set, the committee key `UNDANGAN_ADMIN_KEY` is accepted instead. Paste the key in the projector app: tab Pesan Rahasia or Pengaturan → Kunci operator.
+- Spam: sending is only possible while the operator has opened the session, each sender is rate-limited in memory, and nothing reaches the screen without the operator's approval. Turnstile is checked only when both `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` are set.
+- Optional: `PESAN_OPERATOR_ORIGINS` (comma-separated) if the console runs somewhere other than `http://127.0.0.1:5199` or `https://artificials.net/awards/`.
 
 ## /undangan entry tickets
 
