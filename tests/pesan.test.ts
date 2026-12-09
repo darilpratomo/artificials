@@ -110,10 +110,10 @@ describe('secret messages: sending', () => {
   it('limits how fast one connection can send', async () => {
     mem.s.open = true;
     const codes = [];
-    for (let i = 0; i < 9; i++)
+    for (let i = 0; i < 31; i++)
       codes.push((await post({ to: 'A', body: `pesan ${i}`, captcha: '' }, '1.2.3.4')).status);
-    expect(codes.slice(0, 8).every((c) => c === 200)).toBe(true);
-    expect(codes[8]).toBe(429);
+    expect(codes.slice(0, 30).every((c) => c === 200)).toBe(true);
+    expect(codes[30]).toBe(429);
     expect((await post({ to: 'A', body: 'lain', captcha: '' }, '5.6.7.8')).status).toBe(200);
   });
 

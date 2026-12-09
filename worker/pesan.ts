@@ -185,7 +185,7 @@ const hits = new Map<string, number[]>();
 export function resetPesanRate() {
   hits.clear();
 }
-export function allowSend(ip: string, now = Date.now(), limit = 8, windowMs = 10 * 60_000) {
+export function allowSend(ip: string, now = Date.now(), limit = 30, windowMs = 10 * 60_000) {
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= limit) {
     hits.set(ip, recent);
