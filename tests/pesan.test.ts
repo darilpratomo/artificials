@@ -227,6 +227,21 @@ describe('secret messages: operator API', () => {
     expect((await admin('/api/pesan/admin', {}, committee, e)).status).toBe(200);
     expect((await admin('/api/pesan/admin', {}, KEY, e)).status).toBe(401);
     expect((await admin('/api/pesan/admin', {}, committee, env)).status).toBe(401);
+    const bad = await admin('/api/pesan/admin', {}, 'salah', e);
+    expect(((await bad.json()) as { error: string }).error).toMatch(
+      /belum memakai PESAN_OPERATOR_KEY/,
+    );
+  });
+
+  it('ignores spaces around the operator key', async () => {
+    const e = {
+      ...env,
+      PESAN_OPERATOR_KEY: ` ${KEY}
+`,
+    } as Env;
+    expect((await admin('/api/pesan/admin', {}, ` ${KEY} `, e)).status).toBe(200);
+    const bad = await admin('/api/pesan/admin', {}, 'salah', e);
+    expect(((await bad.json()) as { error: string }).error).toBe('Kunci operator salah.');
   });
 
   it('takes messages in production without Turnstile while the session is open', async () => {

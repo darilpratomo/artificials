@@ -296,12 +296,17 @@ export function registerPesanRoutes(app: Hono<{ Bindings: Env }>) {
   const guard = async (c: Ctx, next: () => Promise<void>) => {
     cors(c);
     if (c.req.method === 'OPTIONS') return c.body(null, 204);
-    const key = c.env.PESAN_OPERATOR_KEY || c.env.UNDANGAN_ADMIN_KEY;
+    const own = (c.env.PESAN_OPERATOR_KEY || '').trim();
+    const key = own || (c.env.UNDANGAN_ADMIN_KEY || '').trim();
     if (!key) throw new HTTPException(503, { message: 'Operator key is not configured.' });
     const auth = c.req.header('authorization') || '';
-    const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+    const token = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
     if (!token || !sameSecret(token, key))
-      throw new HTTPException(401, { message: 'Unauthorized.' });
+      throw new HTTPException(401, {
+        message: own
+          ? 'Kunci operator salah.'
+          : 'Kunci operator salah. Server belum memakai PESAN_OPERATOR_KEY: cek di Cloudflare (Variables and Secrets) bahwa secret itu ada di worker artificials dan sudah di-Deploy.',
+      });
     await next();
   };
   app.use(PESAN_ADMIN_PREFIX, guard);
