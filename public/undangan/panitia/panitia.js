@@ -4,7 +4,9 @@
 var API='/api/undangan/admin', LS='oa26-panitia-key';
 var $=function(id){return document.getElementById(id)};
 var key=sessionStorage.getItem(LS)||localStorage.getItem(LS)||'';
-var guests=[], filter='all', pollT=0;
+var guests=[], invited=[], filter='all', pollT=0;
+// Daftar undangan tetap (sama dengan dropdown di undangan): nama yang belum membuka undangan tetap tampil.
+fetch('/undangan/tamu.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(l){ invited=l||[]; if(key) draw(); }).catch(function(){});
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pad(n){return n<10?'0'+n:''+n}
@@ -36,9 +38,19 @@ function poll(){ clearTimeout(pollT); pollT=setTimeout(function(){ (document.vis
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible'&&key) load().catch(function(){}); });
 
 function kind(g){ return g.vip_no!=null?'V':g.gender; }
+function low(s){ return String(s).replace(/\s+/g,' ').trim().toLowerCase(); }
+/** Tamu dari server + nama undangan yang belum punya tiket (aturan cocok sama dengan worker/undangan.ts). */
+function everyone(){
+  var out=guests.slice();
+  invited.forEach(function(t){
+    var n=low(t.n), hit=guests.some(function(g){ var m=low(g.name); return g.vip_no==null&&g.gender===t.g&&(m===n||m.indexOf(n+' ')===0); });
+    if(!hit) out.push({id:'tamu-'+n,virtual:true,code:'',name:t.n,gender:t.g,vip_no:null,number:null,registered_at:'',checked_in_at:null});
+  });
+  return out;
+}
 function draw(){
   var c={L:0,P:0,Li:0,Pi:0,V:0,Vi:0}, byNo={};
-  guests.forEach(function(g){
+  everyone().forEach(function(g){
     var k=kind(g); c[k]++; if(g.checked_in_at) c[k+'i']++;
     if(g.number!=null&&g.gender){ (byNo[g.number]=byNo[g.number]||{})[g.gender]=g; }
   });
@@ -47,13 +59,18 @@ function draw(){
   $('stL').textContent=c.Li+'/'+c.L; $('stP').textContent=c.Pi+'/'+c.P; $('stV').textContent=c.Vi+'/'+c.V; $('stPair').textContent=pairs;
   // pairs table
   $('pairs').innerHTML=nums.length?nums.map(function(n){var p=byNo[n];return '<tr><td class="k">'+pad(n)+'</td>'+cell(p.L)+cell(p.P)+'</tr>'}).join(''):'<tr><td colspan="3" class="mt">Belum ada tamu yang check-in.</td></tr>';
-  drawList();
+  drawList(); drawRecent();
+}
+function drawRecent(){
+  var done=guests.filter(function(g){return g.checked_in_at}).sort(function(a,b){return a.checked_in_at<b.checked_in_at?1:-1});
+  $('recentN').textContent=done.length;
+  $('recent').innerHTML=done.length?done.map(function(g){ var k=kind(g); return '<div class="r"><span class="d '+k+'"></span><span class="n">'+esc(g.name)+'</span><span class="t">'+time(g.checked_in_at)+'</span></div>'; }).join(''):'<div class="hint">Belum ada yang di-scan.</div>';
 }
 function cell(g){ return g?'<td>'+esc(g.name)+'</td>':'<td class="mt">menunggu</td>'; }
 function time(s){ var d=new Date(s); return pad(d.getHours())+'.'+pad(d.getMinutes()); }
 function drawList(){
   var q=$('q').value.trim().toLowerCase();
-  var rows=guests.filter(function(g){
+  var rows=everyone().filter(function(g){
     var k=kind(g);
     if(filter==='wait'&&g.checked_in_at) return false;
     if(filter==='in'&&!g.checked_in_at) return false;
@@ -62,8 +79,8 @@ function drawList(){
   }).sort(function(a,b){ return a.name.localeCompare(b.name,'id'); });
   $('list').innerHTML=rows.length?rows.map(function(g){
     var k=kind(g), lab=k==='V'?'VIP':k==='L'?'PR':'WN';
-    var st=g.checked_in_at?'<span class="s ok">Hadir '+time(g.checked_in_at)+'</span>':'<span class="s">Belum hadir · '+g.code+'</span>';
-    var act=g.checked_in_at
+    var st=g.checked_in_at?'<span class="s ok">Hadir '+time(g.checked_in_at)+'</span>':g.virtual?'<span class="s">Belum buka undangan</span>':'<span class="s">Belum hadir · '+g.code+'</span>';
+    var act=g.virtual?'<button class="btn sm" data-tamu="'+esc(g.name)+'">Check-in</button>':g.checked_in_at
       ?(g.number!=null?'<span class="no">'+pad(g.number)+'</span>':'')+'<button class="btn ghost sm" data-undo="'+g.id+'">Batal</button>'
       :'<button class="btn sm" data-in="'+g.code+'">Check-in</button><button class="btn red sm" data-del="'+g.id+'" aria-label="Hapus">✕</button>';
     return '<div class="g"><span class="b '+k+'">'+lab+'</span><div><div class="n">'+esc(g.name)+(g.vip_no!=null?' <span class="s">VIP-'+pad(g.vip_no)+'</span>':'')+'</div>'+st+'</div><div class="a">'+act+'</div></div>';
@@ -77,6 +94,7 @@ $('chips').addEventListener('click',function(e){
 $('list').addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
   if(b.dataset.in) checkIn(b.dataset.in,true);
+  else if(b.dataset.tamu) api('POST','/tamu',{name:b.dataset.tamu}).then(function(r){ result(r); toast(r.guest.name+(r.guest.number!=null?' · No. '+pad(r.guest.number):' · hadir')); return load(); }).catch(function(err){ toast(err.message); });
   else if(b.dataset.undo){ if(confirm('Batalkan check-in tamu ini? Nomornya akan dilepas.')) api('POST','/undo',{id:b.dataset.undo}).then(load).then(function(){toast('Check-in dibatalkan')}).catch(function(err){toast(err.message)}); }
   else if(b.dataset.del){ if(confirm('Hapus tamu ini dari daftar? (misalnya pendaftaran ganda)')) api('DELETE','/'+b.dataset.del).then(load).then(function(){toast('Tamu dihapus')}).catch(function(err){toast(err.message)}); }
 });
@@ -161,7 +179,7 @@ function scan(){
 /* ---------- CSV ---------- */
 $('csv').addEventListener('click',function(){
   var head=['Nama','Kelompok','Kode','VIP','Nomor','Terdaftar','Hadir'];
-  var lines=[head].concat(guests.map(function(g){ var k=kind(g); return [g.name,k==='V'?'VIP':k==='L'?'Pria':'Wanita',g.code,g.vip_no!=null?'VIP-'+pad(g.vip_no):'',g.number!=null?g.number:'',g.registered_at,g.checked_in_at||'']; }));
+  var lines=[head].concat(everyone().map(function(g){ var k=kind(g); return [g.name,k==='V'?'VIP':k==='L'?'Pria':'Wanita',g.code,g.vip_no!=null?'VIP-'+pad(g.vip_no):'',g.number!=null?g.number:'',g.registered_at,g.checked_in_at||'']; }));
   var csv='﻿'+lines.map(function(r){return r.map(function(v){v=String(v);return /[",\n;]/.test(v)||/^[=+\-@]/.test(v)?'"'+v.replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"':v}).join(',')}).join('\r\n');
   var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='tamu-outsourcing-awards-2026.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
 });

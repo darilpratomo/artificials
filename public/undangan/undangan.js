@@ -44,6 +44,30 @@ if(guest){
   }
 }
 
+/* ---- regular guests: pick a name from the guest list (tamu.json) before opening ---- */
+var listMode=!(guest&&guest.vip), picked=null, onPick=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+if(listMode){
+  (function(){
+    var sel=$('pickName'), ob=$('openBtn'), msg=$('pickMsg'), list=[];
+    $('pick').hidden=false; $('gName').hidden=true; msg.hidden=false; ob.disabled=true;
+    function find(n){ n=String(n||'').replace(/\s+/g,' ').trim().toLowerCase(); for(var i=0;i<list.length;i++) if(list[i].n.toLowerCase()===n) return list[i]; return null; }
+    function choose(n){
+      picked=find(n); ob.disabled=!picked; msg.hidden=!!picked;
+      if(picked){ $('gName').textContent=picked.n; try{ localStorage.setItem('oa26-tamu',picked.n); }catch(e){} }
+    }
+    sel.addEventListener('change',function(){ choose(sel.value); });
+    fetch('/undangan/tamu.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(l){
+      list=l; var o='<option value="">Pilih nama kamu…</option>';
+      for(var i=0;i<l.length;i++) o+='<option>'+esc(l[i].n)+'</option>';
+      sel.innerHTML=o;
+      var saved=''; try{ saved=localStorage.getItem('oa26-tamu')||''; }catch(e){}
+      var hit=find(q.get('tamu'))||find(q.get('to'))||find(saved);
+      if(hit){ sel.value=hit.n; choose(hit.n); }
+    }).catch(function(){ msg.textContent='Daftar nama gagal dimuat. Muat ulang halaman.'; });
+  })();
+}
+
 /* ---- skyline (decorative, seeded) ---- */
 document.querySelectorAll('[data-city]').forEach(function(svg,k){
   var s=11+k, out='';
@@ -200,6 +224,8 @@ document.addEventListener('visibilitychange',function(){
 
 /* ---- open invitation ---- */
 $('openBtn').addEventListener('click',function(){
+  if(listMode&&!picked){ $('pickName').focus(); return; }
+  if(listMode&&onPick) onPick(picked);
   play(true);
   var cover=$('cover');
   cover.classList.add('gone');
@@ -226,7 +252,7 @@ function confetti(){
 (function(){
   if(!$('tiket')) return;
   var API='/api/undangan', isVip=!!(guest&&guest.vip&&guest.no);
-  var KEY=isVip?'oa26-vip-'+guest.no:'oa26-ticket';
+  var KEY=isVip?'oa26-vip-'+guest.no:'oa26-tamu-ticket';
   var form=$('tixForm'), box=$('tix'), msg=$('tixMsg'), btn=$('tixBtn'), nameIn=$('tixName');
   var cur=null, timer=0, inView=false;
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
@@ -256,6 +282,7 @@ function confetti(){
     $('tixHint').textContent=t.checkedIn?(t.vip?'Kehadiran Anda sudah tercatat. Terima kasih telah hadir.':'Kamu sudah check-in. Selamat menikmati malamnya!'):
       (t.vip?'Tunjukkan QR ini kepada penerima tamu saat kedatangan.':'Tunjukkan QR ini di meja registrasi. Simpan tangkapan layar sebagai cadangan.');
     $('tixEdit').hidden=t.vip||t.checkedIn;
+    if(!t.vip) $('tixLead').textContent='QR ini khusus untuk '+t.name+'. Tunjukkan di meja registrasi saat datang.';
     form.hidden=true; box.hidden=false;
     schedule();
   }
@@ -271,7 +298,7 @@ function confetti(){
   function refresh(){
     if(!cur) return;
     api('GET','/tiket/'+cur.code).then(render).catch(function(e){
-      if(e.status===404){ try{ localStorage.removeItem(KEY); }catch(_){} cur=null; if(isVip) vip(); else { box.hidden=true; showForm(null); } }
+      if(e.status===404){ try{ localStorage.removeItem(KEY); }catch(_){} cur=null; if(isVip) vip(); else if(picked) listTicket(picked); }
     });
   }
   function eventTime(){ var n=Date.now(); return n>Date.parse('2026-12-10T12:00:00+07:00')&&n<Date.parse('2026-12-11T04:00:00+07:00'); }
@@ -294,7 +321,11 @@ function confetti(){
       .catch(function(e){ msg.textContent=e.message; })
       .then(function(){ btn.disabled=false; });
   });
-  $('tixEdit').addEventListener('click',function(){ showForm(cur); nameIn.focus(); });
+  $('tixEdit').addEventListener('click',function(){
+    // Wrong name picked: forget it and go back to the cover to choose again.
+    try{ localStorage.removeItem('oa26-tamu'); localStorage.removeItem(KEY); }catch(e){}
+    location.href='/undangan/';
+  });
   $('tixCancel').addEventListener('click',function(){ if(cur) render(cur); });
 
   function vip(){
@@ -302,8 +333,23 @@ function confetti(){
       $('tixHint').textContent='QR belum bisa dimuat. Muat ulang halaman sebentar lagi.';
     });
   }
+  function listTicket(p){
+    var saved=load();
+    if(saved&&saved.code&&!saved.vip&&saved.name===p.n){ render(saved); refresh(); return; }
+    cur=null; form.hidden=true; box.hidden=false; box.className='tix';
+    $('tixQr').innerHTML=''; $('tixCode').textContent=''; $('tixKind').textContent='Tiket'; $('tixWho').textContent=p.n;
+    $('tixNum').hidden=true; $('tixEdit').hidden=false; $('tixHint').textContent='Memuat QR tiket…';
+    api('POST','/tamu',{name:p.n}).then(render).catch(function(e){
+      $('tixHint').textContent=(e.status===404?'Nama tidak ada di daftar undangan.':e.message)+' Muat ulang halaman sebentar lagi.';
+    });
+  }
   var saved=load();
-  if(isVip){
+  if(listMode){
+    form.hidden=true;
+    $('tixTitle').innerHTML='QR <em>tiketmu.</em>';
+    $('tixEdit').textContent='Bukan kamu? Ganti nama';
+    onPick=listTicket;
+  } else if(isVip){
     $('tixTitle').innerHTML='QR <em>kehadiran.</em>';
     $('tixLead').textContent='QR khusus untuk tamu VIP. Tunjukkan kepada penerima tamu saat kedatangan.';
     form.hidden=true;

@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { app } from '../worker/index';
 import {
+  GUEST_LIST,
+  listCode,
   newCode,
   parseCode,
   pickNumber,
@@ -251,5 +253,47 @@ describe('undangan: committee desk', () => {
     const a = await body(admin('/api/undangan/admin/checkin', { code: m.code }));
     const b = await body(admin('/api/undangan/admin/checkin', { code: w.code }));
     expect(b.guest.number).toBe(a.guest.number);
+  });
+});
+
+describe('undangan: guest list', () => {
+  it('lists 44 unique names, each in a group', () => {
+    expect(GUEST_LIST).toHaveLength(44);
+    expect(new Set(GUEST_LIST.map((x) => x.n.toLowerCase())).size).toBe(44);
+    expect(GUEST_LIST.find((x) => x.n === 'Rara')?.g).toBe('P');
+    expect(GUEST_LIST.find((x) => x.n === 'Hafizh')?.g).toBe('L');
+  });
+
+  it('gives each listed name one ticket, the same on every device', async () => {
+    const a = await body(json('/api/undangan/tamu', { name: 'rara' }));
+    const b = await body(json('/api/undangan/tamu', { name: ' Rara ' }));
+    expect(a).toMatchObject({ name: 'Rara', gender: 'P', vip: false, checkedIn: false });
+    expect(b.code).toBe(a.code);
+    expect(a.code).toBe(await listCode('Rara'));
+    expect(mem.rows).toHaveLength(1);
+    const other = await body(json('/api/undangan/tamu', { name: 'Hafizh' }));
+    expect(other.code).not.toBe(a.code);
+    expect(other.gender).toBe('L');
+  });
+
+  it('refuses names that are not on the list', async () => {
+    const r = await json('/api/undangan/tamu', { name: 'Orang Lain' });
+    expect(r.status).toBe(404);
+    expect(mem.rows).toHaveLength(0);
+  });
+
+  it('reuses a ticket the guest typed before the list existed', async () => {
+    const typed = await body(json('/api/undangan/tiket', { name: 'Rara Amelia', gender: 'P' }));
+    const t = await body(json('/api/undangan/tamu', { name: 'Rara' }));
+    expect(t.code).toBe(typed.code);
+    expect(mem.rows).toHaveLength(1);
+  });
+
+  it('lets the desk check in a listed guest who never opened the invitation', async () => {
+    const r = await body(admin('/api/undangan/admin/tamu', { name: 'Daril' }));
+    expect(r.guest).toMatchObject({ name: 'Daril', gender: 'L', number: 1 });
+    const again = await body(json('/api/undangan/tamu', { name: 'Daril' }));
+    expect(again).toMatchObject({ checkedIn: true, number: 1 });
+    expect((await admin('/api/undangan/admin/tamu', { name: 'Daril' }, null)).status).toBe(401);
   });
 });

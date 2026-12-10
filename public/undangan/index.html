@@ -103,6 +103,14 @@ main{position:relative;overflow:hidden}
 .guest .to{font-size:12px;color:var(--muted)}
 .guest .tt{font-size:13px;color:var(--muted);margin-top:6px}
 .guest .nm{font-family:Fredoka,sans-serif;font-weight:700;font-size:clamp(22px,6.4vw,28px);line-height:1.15;margin-top:2px;word-break:break-word}
+.pick{display:block;margin-top:8px}
+.pick select{width:100%;appearance:none;-webkit-appearance:none;font-family:Fredoka,sans-serif;font-weight:700;font-size:20px;color:var(--text);cursor:pointer;
+  background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff3fa4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;
+  border:1.5px solid rgba(255,255,255,.22);border-radius:12px;padding:11px 44px 11px 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.pick select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(46,230,255,.18)}
+.pick select option{color:#12052a;background:#fff;font-family:Poppins,sans-serif;font-weight:600}
+.pickmsg{margin-top:8px;font-size:12px;color:var(--muted);min-height:1.2em}
+.btn[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
 .vipbadge{display:none}
 .vip .vipbadge{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;padding:5px 14px 5px 10px;border-radius:99px;font-family:Righteous,sans-serif;font-size:12px;letter-spacing:.28em;color:#2a1a00;
   background:linear-gradient(110deg,var(--gold-lo),var(--gold-hi) 35%,var(--gold) 55%,var(--gold-hi) 75%,var(--gold-lo));background-size:250% 100%;animation:foil 3.5s linear infinite}
@@ -392,6 +400,10 @@ main{position:relative;overflow:hidden}
       <div class="to">Kepada Yth.</div>
       <div class="tt" id="gTitle" hidden></div>
       <div class="nm" id="gName">Tamu Undangan</div>
+      <label class="pick" id="pick" hidden>
+        <select id="pickName" aria-label="Pilih nama kamu"><option value="">Pilih nama kamu…</option></select>
+      </label>
+      <p class="pickmsg" id="pickMsg" hidden>Pilih namamu dulu untuk membuka undangan.</p>
     </div>
     <button class="btn main" id="openBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Buka Undangan</button>
     <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Undangan ini memutar musik</div>

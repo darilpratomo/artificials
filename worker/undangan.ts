@@ -1,8 +1,10 @@
 /**
  * Entry tickets for the Outsourcing Awards 2026 invitation (public/undangan, Indonesian).
  *
- * - A guest types a name and picks Pria (L) or Wanita (P) on the invitation and gets a
- *   QR ticket. VIP invitations get an attendance-only QR (no gender, no number).
+ * - A guest picks their name from the fixed guest list (public/undangan/tamu.json) before the
+ *   invitation opens and gets that name's QR ticket: one ticket per name, the same on every
+ *   device. VIP invitations get an attendance-only QR (no gender, no number). The older
+ *   typed-name ticket (name + Pria/Wanita) still works for links sent before the list.
  * - The committee scans tickets at the door on /undangan/panitia/ with a bearer key.
  *   Each scanned guest gets a number in their own group (L or P). A man and a woman with
  *   the same number form a pair, so numbers are picked to complete pairs first, at random,
@@ -17,6 +19,7 @@
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
+import TAMU from '../public/undangan/tamu.json';
 import type { Ctx, Env } from './types';
 
 export type Gender = 'L' | 'P';
@@ -85,6 +88,50 @@ export function pickNumber(g: Gender, guests: Guest[], rand: () => number = Math
   const free: number[] = [];
   for (let n = 1; n <= range; n++) if (!used.has(n)) free.push(n);
   return free[Math.floor(rand() * free.length)];
+}
+
+/** Fixed guest list (regular invitations): first name and group. */
+export const GUEST_LIST: { n: string; g: Gender }[] = (TAMU as { n: string; g: string }[]).map(
+  (x) => ({
+    n: x.n,
+    g: x.g === 'P' ? 'P' : 'L',
+  }),
+);
+const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+export const listed = (name: string) => GUEST_LIST.find((x) => norm(x.n) === norm(name)) ?? null;
+
+/** Ticket code for a listed name: the same on every device, so each name has one QR. */
+export async function listCode(name: string) {
+  const data = new TextEncoder().encode(`oa26-tamu:${norm(name)}`);
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+  return Array.from(bytes.slice(0, 10), (b) => ALPHABET[b & 31]).join('');
+}
+
+/**
+ * Ticket of a listed guest: their list ticket, else a ticket they typed themselves before the
+ * list existed (same group, same name or the name followed by more words, if only one), else
+ * a new list ticket. Two devices creating it at once end with the same row (code is unique).
+ */
+async function listTicket(store: UndanganStore, who: { n: string; g: Gender }, c?: Ctx) {
+  const code = await listCode(who.n);
+  const own = await store.byCode(code);
+  if (own) return own;
+  const n = norm(who.n);
+  const typed = (await store.list()).filter(
+    (x) =>
+      x.vip_no == null &&
+      x.gender === who.g &&
+      (norm(x.name) === n || norm(x.name).startsWith(`${n} `)),
+  );
+  if (typed.length === 1) return typed[0];
+  if (c) limited(c);
+  try {
+    return await store.insert({ code, name: who.n, gender: who.g, vip_no: null });
+  } catch (e) {
+    const again = await store.byCode(code);
+    if (again) return again;
+    throw e;
+  }
 }
 
 const down = () =>
@@ -286,6 +333,14 @@ export function registerUndanganRoutes(app: Hono<{ Bindings: Env }>) {
     return c.json(ticket(g));
   });
 
+  // Listed guest: picks a name on the invitation cover; one ticket per name.
+  app.post('/api/undangan/tamu', async (c) => {
+    const input = z.object({ name: z.string().max(80) }).parse(await c.req.json());
+    const who = listed(input.name);
+    if (!who) throw new HTTPException(404, { message: 'Nama tidak ada di daftar undangan.' });
+    return c.json(ticket(await listTicket(makeStore(c.env), who, c)));
+  });
+
   // VIP invitations carry their number and name in the link; one attendance ticket each.
   app.post('/api/undangan/vip', async (c) => {
     const input = z
@@ -333,6 +388,15 @@ export function registerUndanganRoutes(app: Hono<{ Bindings: Env }>) {
   app.post(`${UNDANGAN_ADMIN_PREFIX}/checkin`, async (c) => {
     const input = z.object({ code }).parse(await c.req.json());
     return c.json(await checkIn(makeStore(c.env), input.code));
+  });
+
+  // A listed guest who never opened the invitation: check in by name at the desk.
+  app.post(`${UNDANGAN_ADMIN_PREFIX}/tamu`, async (c) => {
+    const input = z.object({ name: z.string().max(80) }).parse(await c.req.json());
+    const who = listed(input.name);
+    if (!who) throw new HTTPException(404, { message: 'Nama tidak ada di daftar undangan.' });
+    const store = makeStore(c.env);
+    return c.json(await checkIn(store, (await listTicket(store, who)).code));
   });
 
   // A guest without a ticket at the door: register and check in at once.
