@@ -28,6 +28,7 @@
       "/rekrutmen",
       "/rekrutmen/*",
       "/pesan",
+      "/pesan/*",
     ],
   },
   // Invitation entry tickets (worker/undangan.ts, schema d1/undangan.sql). Free plan.

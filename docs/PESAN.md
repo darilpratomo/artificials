@@ -4,6 +4,7 @@ Pages for the owner's office event (Indonesian), separate from the AI directory.
 
 - `/awards/` is the built projector app (source lives outside this repository). It is static: winners' names and photos entered in its operator panel stay in that browser's IndexedDB and are never uploaded. `screen.html?demo` plays the show with sample data. The onnxruntime `.wasm` file is left out on purpose: the background-removal library loads its own copy from its CDN.
 - `/pesan` lets attendees send an anonymous message (to whom + message). Only those two fields are stored; no IP, user agent or cookie. See `worker/pesan.ts`.
+- `/pesan/semua` is the public wall: every message the operator approved (status `approved` or `shown`), newest first, with a search box, refreshed every 20 s. It reads `GET /api/pesan/publik`, which never returns pending or rejected messages and is cached at the edge for 15 s so many screens do not hit D1.
 
 Setup for `/pesan`:
 

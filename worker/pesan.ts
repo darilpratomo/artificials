@@ -19,7 +19,7 @@ import { HTTPException } from 'hono/http-exception';
 import { z } from 'zod';
 import { captcha, db } from './auth';
 import type { Ctx, Env } from './types';
-import { pesanPage } from './pesan-page';
+import { pesanPage, pesanWallPage } from './pesan-page';
 
 export type MessageStatus = 'pending' | 'approved' | 'rejected' | 'shown';
 export interface SecretMessage {
@@ -242,6 +242,20 @@ const patchSchema = z
   .strict()
   .refine((p) => Object.keys(p).length > 0);
 
+const PUBLIC_CACHE_SECONDS = 15;
+export interface PublicMessage {
+  to: string;
+  body: string;
+  at: string;
+}
+/** Only approved messages, newest first, without ids or status. */
+export function publicMessages(rows: SecretMessage[]): PublicMessage[] {
+  return rows
+    .filter((m) => m.status === 'approved' || m.status === 'shown')
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0))
+    .map((m) => ({ to: m.to_name, body: m.body, at: m.created_at }));
+}
+
 function cors(c: Ctx) {
   const origin = c.req.header('origin') || '';
   if (!consoleOrigins(c.env).includes(origin)) return;
@@ -274,6 +288,50 @@ export function registerPesanRoutes(app: Hono<{ Bindings: Env }>) {
   });
 
   app.get('/api/pesan/status', async (c) => c.json({ open: await makeStore(c.env).isOpen() }));
+
+  // Public wall: every message the operator approved, newest first. Pending and
+  // rejected messages never leave the operator API.
+  app.get('/pesan/semua', (c) => {
+    c.header('X-Robots-Tag', 'noindex, nofollow');
+    const nonce = crypto.randomUUID().replace(/-/g, '');
+    c.header(
+      'Content-Security-Policy',
+      [
+        "default-src 'none'",
+        `script-src 'nonce-${nonce}'`,
+        `style-src 'nonce-${nonce}'`,
+        "connect-src 'self'",
+        "img-src 'self' data:",
+        "base-uri 'none'",
+        "form-action 'none'",
+        "frame-ancestors 'none'",
+      ].join('; '),
+    );
+    return c.html(pesanWallPage({ nonce }));
+  });
+
+  app.get('/api/pesan/publik', async (c) => {
+    // Many screens may poll this page: answer from the edge cache for a few seconds so
+    // the database is read at most a few times a minute.
+    const cache =
+      typeof caches !== 'undefined' ? (caches as unknown as { default: Cache }).default : null;
+    const key = new Request(new URL('/api/pesan/publik', c.req.url).toString());
+    const hit = cache ? await cache.match(key).catch(() => undefined) : undefined;
+    if (hit) return new Response(hit.body, hit);
+    const messages = publicMessages(await makeStore(c.env).list());
+    const res = c.json({ messages });
+    if (cache) {
+      const copy = new Response(res.clone().body, res);
+      copy.headers.set('Cache-Control', `public, max-age=${PUBLIC_CACHE_SECONDS}`);
+      const put = cache.put(key, copy).catch(() => {});
+      try {
+        c.executionCtx.waitUntil(put);
+      } catch {
+        await put;
+      }
+    }
+    return res;
+  });
 
   app.post('/api/pesan', async (c) => {
     const input = sendSchema.parse(await c.req.json());

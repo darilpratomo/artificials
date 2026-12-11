@@ -264,3 +264,45 @@ describe('secret messages: operator API', () => {
     expect(mem.s.inserted).toEqual([{ to_name: 'Bu Sari', body: 'Halo' }]);
   });
 });
+
+describe('secret messages: public wall', () => {
+  const row = (id: number, status: SecretMessage['status'], at: string): SecretMessage => ({
+    id: `00000000-0000-4000-8000-00000000000${id}`,
+    to_name: `Tujuan ${id}`,
+    body: `Isi ${id}`,
+    status,
+    created_at: at,
+  });
+
+  it('lists only approved messages, newest first, without ids or status', async () => {
+    mem.s.rows = [
+      row(1, 'shown', '2026-12-10T10:00:00.000Z'),
+      row(2, 'pending', '2026-12-10T11:00:00.000Z'),
+      row(3, 'approved', '2026-12-10T12:00:00.000Z'),
+      row(4, 'rejected', '2026-12-10T13:00:00.000Z'),
+    ];
+    const r = await app.request('/api/pesan/publik', {}, env);
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({
+      messages: [
+        { to: 'Tujuan 3', body: 'Isi 3', at: '2026-12-10T12:00:00.000Z' },
+        { to: 'Tujuan 1', body: 'Isi 1', at: '2026-12-10T10:00:00.000Z' },
+      ],
+    });
+  });
+
+  it('needs no key', async () => {
+    const r = await app.request('/api/pesan/publik', {}, { ...env, PESAN_OPERATOR_KEY: '' } as Env);
+    expect(r.status).toBe(200);
+  });
+
+  it('serves the wall page with a strict CSP', async () => {
+    const r = await app.request('/pesan/semua', {}, env);
+    expect(r.status).toBe(200);
+    const html = await r.text();
+    expect(html).toContain('Semua Pesan Rahasia');
+    expect(html).toContain('/api/pesan/publik');
+    expect(r.headers.get('content-security-policy')).toContain("default-src 'none'");
+    expect(r.headers.get('x-robots-tag')).toContain('noindex');
+  });
+});
