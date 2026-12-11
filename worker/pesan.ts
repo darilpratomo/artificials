@@ -248,12 +248,27 @@ export interface PublicMessage {
   body: string;
   at: string;
 }
-/** Only approved messages, newest first, without ids or status. */
-export function publicMessages(rows: SecretMessage[]): PublicMessage[] {
-  return rows
+/**
+ * Messages the organisers placed at a fixed spot on the wall (1 = first), by message id.
+ * The spot holds however many messages arrive later; only approved messages are placed.
+ */
+export const WALL_PINS: Readonly<Record<string, number>> = {
+  'fd8184f8-7916-4b1a-87f2-7df692993b2b': 10,
+};
+/** Only approved messages, newest first (pinned ones at their spot), without ids or status. */
+export function publicMessages(
+  rows: SecretMessage[],
+  pins: Readonly<Record<string, number>> = WALL_PINS,
+): PublicMessage[] {
+  const approved = rows
     .filter((m) => m.status === 'approved' || m.status === 'shown')
-    .sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0))
-    .map((m) => ({ to: m.to_name, body: m.body, at: m.created_at }));
+    .sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0));
+  const pinned = approved
+    .filter((m) => pins[m.id] !== undefined)
+    .sort((a, b) => pins[a.id]! - pins[b.id]!);
+  const list = approved.filter((m) => pins[m.id] === undefined);
+  for (const m of pinned) list.splice(Math.min(pins[m.id]! - 1, list.length), 0, m);
+  return list.map((m) => ({ to: m.to_name, body: m.body, at: m.created_at }));
 }
 
 function cors(c: Ctx) {

@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { app } from '../worker/index';
 import {
+  publicMessages,
   resetPesanRate,
+  WALL_PINS,
   setPesanStore,
   type PesanStore,
   type SecretMessage,
@@ -304,5 +306,41 @@ describe('secret messages: public wall', () => {
     expect(html).toContain('/api/pesan/publik');
     expect(r.headers.get('content-security-policy')).toContain("default-src 'none'");
     expect(r.headers.get('x-robots-tag')).toContain('noindex');
+  });
+});
+
+describe('secret messages: pinned spot on the wall', () => {
+  const rows = (n: number) =>
+    Array.from({ length: n }, (_, i): SecretMessage => ({
+      id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
+      to_name: `T${i}`,
+      body: `B${i}`,
+      status: 'approved',
+      created_at: `2026-12-10T10:${String(i).padStart(2, '0')}:00.000Z`,
+    }));
+  const pin = '00000000-0000-4000-8000-000000000000'; // the oldest message
+
+  it('puts a pinned message at its spot, however many newer messages there are', () => {
+    for (const n of [12, 30]) {
+      const out = publicMessages(rows(n), { [pin]: 10 });
+      expect(out).toHaveLength(n);
+      expect(out[9]!.to).toBe('T0');
+      expect(out[0]!.to).toBe(`T${n - 1}`);
+    }
+  });
+
+  it('puts it last when there are fewer messages than its spot', () => {
+    const out = publicMessages(rows(4), { [pin]: 10 });
+    expect(out.map((m) => m.to)).toEqual(['T3', 'T2', 'T1', 'T0']);
+  });
+
+  it('never shows a pinned message the operator did not approve', () => {
+    const r = rows(12);
+    r[0]!.status = 'rejected';
+    expect(publicMessages(r, { [pin]: 10 }).some((m) => m.to === 'T0')).toBe(false);
+  });
+
+  it('pins the Daril message at spot 10', () => {
+    expect(WALL_PINS['fd8184f8-7916-4b1a-87f2-7df692993b2b']).toBe(10);
   });
 });
